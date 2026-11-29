@@ -6,3 +6,8 @@ allowBuilds:
   sharp: true
 
 savePrefix: ""
+
+packageExtensions:
+  "@semantic-release/release-notes-generator@14":
+    dependencies:
+      conventional-changelog-conventionalcommits: "9.3.1"
