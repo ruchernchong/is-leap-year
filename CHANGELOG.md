@@ -1,3 +1,10 @@
+## [1.1.4](https://github.com/ruchernchong/is-leap-year/compare/v1.1.3...v1.1.4) (2026-11-29)
+
+### Bug Fixes
+
+* correct zodiac animal and metonic cycle year ([3ed5a8a](https://github.com/ruchernchong/is-leap-year/commit/3ed5a8a1f0b85c6d15b3980fa88b7a40f5a1f6d4))
+* use Temporal for Hebrew/Chinese leap years ([bab8ecf](https://github.com/ruchernchong/is-leap-year/commit/bab8ecf2c141dbcd5c4035dd1c645d6f69320e11))
+
 ## [1.1.3](https://github.com/ruchernchong/is-leap-year/compare/v1.1.2...v1.1.3) (2026-11-29)
 
 ### Bug Fixes
