@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
 
-export const dynamic = "force-static";
-
 export const GET = () => {
   const content = `# ${BRAND_NAME}
 

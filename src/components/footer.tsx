@@ -1,8 +1,12 @@
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND_NAME } from "@/constants";
 
 export const Footer = async () => {
+  "use cache";
+  cacheLife("max");
+
   return (
     <div className="bg-base-200">
       <footer className="footer sm:footer-horizontal bg-base-200 text-base-content container mx-auto p-10">

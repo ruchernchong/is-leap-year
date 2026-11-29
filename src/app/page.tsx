@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
+import { Suspense } from "react";
 import type { SoftwareApplication, WithContext } from "schema-dts";
 import { CodeBlock } from "@/components/code-block";
 import { LeapYearHistory } from "@/components/leap-year-history";
@@ -40,11 +41,11 @@ const structuredData: WithContext<SoftwareApplication> = {
 };
 
 // Initial snapshot only; RequestsCounter receives live updates via realtime
-const getCachedTotalRequests = unstable_cache(
-  getTotalRequests,
-  ["requests:total"],
-  { revalidate: 60 },
-);
+const getCachedTotalRequests = async () => {
+  "use cache";
+  cacheLife("max");
+  return getTotalRequests();
+};
 
 const HomePage = async () => {
   const totalRequests = await getCachedTotalRequests();
@@ -74,7 +75,12 @@ const HomePage = async () => {
           </span>
           .
         </p>
-        <RequestsCounter totalRequests={totalRequests} />
+        {/* useRealtime calls Math.random() during render, so it can't be prerendered */}
+        <Suspense
+          fallback={<div className="skeleton mx-auto mb-12 h-28 w-56" />}
+        >
+          <RequestsCounter totalRequests={totalRequests} />
+        </Suspense>
         <div className="mx-auto mb-12 max-w-2xl rounded-lg bg-gray-800 p-6">
           <div className="mb-1 text-left font-mono text-gray-600">
             {/* What most companies still use in 2025 */}
