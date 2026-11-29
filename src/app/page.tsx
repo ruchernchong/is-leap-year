@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { Suspense } from "react";
 import type { SoftwareApplication, WithContext } from "schema-dts";
 import { RequestsCounter } from "@/components/requests-counter";
 import { StructuredData } from "@/components/structured-data";
 import { YearExplorer } from "@/components/year-explorer";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
-import { getTotalRequests } from "@/utils/requests";
+import { getTotalRequests, REQUESTS_TAG } from "@/utils/requests";
 import packageJson from "../../package.json";
 
 export const metadata: Metadata = {
@@ -38,10 +38,11 @@ const structuredData: WithContext<SoftwareApplication> = {
   softwareVersion: packageJson.version,
 };
 
-// Initial snapshot only; RequestsCounter receives live updates via realtime
+// Initial snapshot, refreshed in the background after each API request; RequestsCounter receives live updates via realtime
 const getCachedTotalRequests = async () => {
   "use cache";
   cacheLife("max");
+  cacheTag(REQUESTS_TAG);
   return getTotalRequests();
 };
 
