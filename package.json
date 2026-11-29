@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "portless run --name isleapyear next dev",
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
@@ -47,6 +47,7 @@
     "daisyui": "5.8.3",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
+    "portless": "0.18.1",
     "semantic-release": "26.0.1",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
