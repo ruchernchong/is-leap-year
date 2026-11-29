@@ -1,3 +1,10 @@
+## [1.2.0](https://github.com/ruchernchong/is-leap-year/compare/v1.1.4...v1.2.0) (2026-11-29)
+
+### Features
+
+* keep coral fill to its reserved uses ([a5baa0f](https://github.com/ruchernchong/is-leap-year/commit/a5baa0fb9f47fc02f598edf7c37c7b8f16346a8b))
+* redesign pages with new tokens, logo and social images ([84338ed](https://github.com/ruchernchong/is-leap-year/commit/84338ed513430bf570bd5666c5a0cc24a6e87ff5))
+
 ## [1.1.4](https://github.com/ruchernchong/is-leap-year/compare/v1.1.3...v1.1.4) (2026-11-29)
 
 ### Bug Fixes
