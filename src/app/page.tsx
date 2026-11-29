@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { cacheLife, cacheTag } from "next/cache";
+import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import type { SoftwareApplication, WithContext } from "schema-dts";
 import { RequestsCounter } from "@/components/requests-counter";
 import { StructuredData } from "@/components/structured-data";
 import { YearExplorer } from "@/components/year-explorer";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
-import { getTotalRequests, REQUESTS_TAG } from "@/utils/requests";
+import { getTotalRequests } from "@/utils/requests";
 import packageJson from "../../package.json";
 
 export const metadata: Metadata = {
@@ -38,13 +38,10 @@ const structuredData: WithContext<SoftwareApplication> = {
   softwareVersion: packageJson.version,
 };
 
-// Initial snapshot, refreshed in the background after each API request; RequestsCounter receives live updates via realtime
-const getCachedTotalRequests = async () => {
-  "use cache";
-  cacheLife("max");
-  cacheTag(REQUESTS_TAG);
-  return getTotalRequests();
-};
+// Fresh count on every visit; RequestsCounter then receives live updates via realtime
+const LiveRequestsCount = async () => (
+  <RequestsCounter totalRequests={await getTotalRequests()} />
+);
 
 const getCurrentYear = async () => {
   "use cache";
@@ -53,10 +50,7 @@ const getCurrentYear = async () => {
 };
 
 const HomePage = async () => {
-  const [currentYear, totalRequests] = await Promise.all([
-    getCurrentYear(),
-    getCachedTotalRequests(),
-  ]);
+  const currentYear = await getCurrentYear();
 
   return (
     <>
@@ -64,9 +58,9 @@ const HomePage = async () => {
       <YearExplorer
         initialYear={currentYear}
         counter={
-          // useRealtime calls Math.random() during render, so it can't be prerendered
+          // Rendered per request: the count is read live and useRealtime calls Math.random() during render
           <Suspense fallback={<span className="text-muted">…</span>}>
-            <RequestsCounter totalRequests={totalRequests} />
+            <LiveRequestsCount />
           </Suspense>
         }
       />

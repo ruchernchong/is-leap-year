@@ -3,11 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mockIncr = vi.fn();
 const mockGet = vi.fn();
 const mockEmit = vi.fn();
-const mockRevalidateTag = vi.fn();
-
-vi.mock("next/cache", () => ({
-  revalidateTag: (...args: unknown[]) => mockRevalidateTag(...args),
-}));
 
 vi.mock("@/lib/redis", () => ({
   redis: {
@@ -44,7 +39,6 @@ describe("Request Tracking", () => {
       await new Promise((resolve) => setTimeout(resolve, 10));
       expect(mockIncr).toHaveBeenCalledWith("requests:total");
       expect(mockEmit).toHaveBeenCalledWith("requests.count", 42);
-      expect(mockRevalidateTag).toHaveBeenCalledWith("requests", "max");
     });
 
     it("should not throw error if redis fails", async () => {

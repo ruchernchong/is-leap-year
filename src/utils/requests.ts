@@ -1,9 +1,7 @@
-import { revalidateTag } from "next/cache";
 import { realtime } from "@/lib/realtime";
 import { redis } from "@/lib/redis";
 
 const REQUESTS_KEY = "requests:total";
-export const REQUESTS_TAG = "requests";
 
 /**
  * Increment the total request counter and emit realtime event
@@ -15,7 +13,6 @@ export const incrementRequests = async (): Promise<void> => {
     const count = await redis.incr(REQUESTS_KEY);
 
     await realtime.emit("requests.count", count);
-    revalidateTag(REQUESTS_TAG, "max");
   } catch (error) {
     console.error("Failed to increment request counter:", error);
   }
