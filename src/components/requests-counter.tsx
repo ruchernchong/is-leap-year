@@ -1,6 +1,6 @@
 "use client";
 
-import { useRealtime } from "@upstash/realtime/client";
+import { RealtimeProvider, useRealtime } from "@upstash/realtime/client";
 import { Activity } from "lucide-react";
 import { useState } from "react";
 import type { RealtimeEvents } from "@/lib/realtime";
@@ -9,12 +9,18 @@ interface RequestCounterProps {
   totalRequests: number;
 }
 
-export const RequestsCounter = ({ totalRequests }: RequestCounterProps) => {
+export const RequestsCounter = (props: RequestCounterProps) => (
+  <RealtimeProvider>
+    <LiveRequestsCounter {...props} />
+  </RealtimeProvider>
+);
+
+const LiveRequestsCounter = ({ totalRequests }: RequestCounterProps) => {
   const [requests, setRequests] = useState(totalRequests);
 
-  useRealtime<RealtimeEvents>({
-    event: "requests.count",
-    onData(data) {
+  useRealtime<RealtimeEvents, "requests.count">({
+    events: ["requests.count"],
+    onData({ data }) {
       setRequests(data);
     },
   });
