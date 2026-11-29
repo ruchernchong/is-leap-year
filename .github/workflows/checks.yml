@@ -15,11 +15,8 @@ concurrency:
 
 jobs:
   checks:
-    name: ${{ matrix.check }}
+    name: Checks
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        check: [lint, test, build]
 
     steps:
       - name: Checkout
@@ -30,5 +27,12 @@ jobs:
         with:
           cache: true
 
-      - name: Run ${{ matrix.check }}
-        run: pnpm run ${{ matrix.check }}
+      - parallel:
+          - name: Lint
+            run: pnpm run lint
+
+          - name: Test
+            run: pnpm run test
+
+          - name: Build
+            run: pnpm run build
