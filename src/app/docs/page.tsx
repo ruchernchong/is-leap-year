@@ -14,12 +14,14 @@ export const metadata: Metadata = {
       "Complete documentation for the IsLeapYear API. Learn how to integrate our high-performance leap year detection service into your applications.",
     url: "/docs",
     type: "website",
+    images: ["/opengraph-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: `API Documentation | ${BRAND_NAME}`,
     description:
       "Complete documentation for the IsLeapYear API. Learn how to integrate our high-performance leap year detection service into your applications.",
+    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/docs",

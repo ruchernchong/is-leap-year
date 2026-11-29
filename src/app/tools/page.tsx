@@ -16,12 +16,14 @@ export const metadata: Metadata = {
       "Free leap year calculator, batch tester, and developer code snippets. Test multiple years and explore leap year facts.",
     url: "/tools",
     type: "website",
+    images: ["/opengraph-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: `Leap Year Tools & Calculator | ${BRAND_NAME}`,
     description:
       "Free leap year calculator, batch tester, and developer code snippets. Test multiple years and explore leap year facts.",
+    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/tools",
