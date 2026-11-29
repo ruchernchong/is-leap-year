@@ -12,16 +12,21 @@ export function isJulianLeapYear(year: number): boolean {
   return year % 4 === 0;
 }
 
-// Checks if a year is a leap year in the Hebrew calendar
-// This is a simplification - actual Hebrew leap years follow a 19-year Metonic cycle
+// Checks if a Hebrew year (e.g. 5784) has a leap month (Adar I)
 export function isHebrewLeapYear(year: number): boolean {
-  return [3, 6, 8, 11, 14, 17, 19].includes(year % 19);
+  return Temporal.PlainDate.from({ calendar: "hebrew", year, month: 1, day: 1 })
+    .inLeapYear;
 }
 
-// Checks if a year is a leap year in the Chinese calendar
-// This is a simplification - Chinese leap years are more complex
+// Checks if a Chinese year has a leap month. The year is the Gregorian year
+// in which the Chinese year begins (e.g. 2025 for the Year of the Snake)
 export function isChineseLeapYear(year: number): boolean {
-  return [3, 6, 9, 11, 14, 17].includes(year % 19);
+  return Temporal.PlainDate.from({
+    calendar: "chinese",
+    year,
+    month: 1,
+    day: 1,
+  }).inLeapYear;
 }
 
 // Finds the next leap year after the given year (Gregorian calendar)
