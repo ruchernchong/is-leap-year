@@ -1,4 +1,3 @@
-import { unstable_rethrow } from "next/navigation";
 import { realtime } from "@/lib/realtime";
 import { redis } from "@/lib/redis";
 
@@ -28,7 +27,6 @@ export const getTotalRequests = async (): Promise<number> => {
     const count = await redis.get<number>(REQUESTS_KEY);
     return count ?? 0;
   } catch (error) {
-    unstable_rethrow(error);
     console.error("Failed to get request count:", error);
     return 0;
   }
