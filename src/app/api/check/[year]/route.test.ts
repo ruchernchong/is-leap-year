@@ -22,6 +22,7 @@ describe("GET /api/check/[year]", () => {
       { year: "2023", isLeap: false, days: 28, nextLeap: 2024 },
       { year: "1900", isLeap: false, days: 28, nextLeap: 1904 },
       { year: "2000", isLeap: true, days: 29, nextLeap: 2004 },
+      { year: "2096", isLeap: true, days: 29, nextLeap: 2104 },
     ];
 
     validCases.forEach(({ year, isLeap, days, nextLeap }) => {
