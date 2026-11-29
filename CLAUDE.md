@@ -71,15 +71,15 @@ Biome configuration (biome.json):
 ### Tech Stack
 - **Framework**: Next.js 16.1.5 with App Router
 - **React**: Version 19.2.1 (latest)
-- **Styling**: Tailwind CSS 4.1.6 with DaisyUI 5.0.35 components
+- **Styling**: Tailwind CSS 4 with design tokens in `app/globals.css` (no component library)
 - **TypeScript**: Version 5 with strict mode enabled
 - **Testing**: Vitest with 100% coverage (63 tests)
 - **Analytics**: Vercel Analytics 1.5.0 integrated
 - **Database**: Upstash Redis for usage tracking with realtime updates
 - **Realtime**: Upstash Realtime 0.3.0 for live request counter
-- **Icons**: Lucide React 0.554.0
+- **Icons**: Inline SVG; the logo is the "Page turn" mark in `components/logo.tsx` and `app/icon.svg`
 - **Validation**: Zod 4.1.13
-- **Font**: Geist Sans and Geist Mono (via next/font)
+- **Font**: Inter Tight (display), Inter (body) and JetBrains Mono (code) via next/font
 - **Package Manager**: Bun (migrated from pnpm)
 - **Code Quality**: Biome 2.3.7 (linting & formatting)
 - **Git Hooks**: Husky 9.1.7 + lint-staged 16.2.7
@@ -112,12 +112,17 @@ src/
 │   ├── sitemap.ts         # Dynamic sitemap
 │   └── robots.ts          # Robots.txt config
 ├── components/            # React components
-│   ├── navbar.tsx         # Navigation bar
+│   ├── navbar.tsx         # Navigation bar (client, highlights the current page)
 │   ├── footer.tsx         # Footer
-│   ├── code-block.tsx     # Syntax-highlighted code examples
-│   ├── leap-year-history.tsx  # Historical timeline
-│   ├── testimonial-card.tsx   # Testimonial components
-│   ├── status-update.tsx      # Status indicators
+│   ├── logo.tsx           # "Page turn" mark drawn from theme tokens
+│   ├── page-header.tsx    # Eyebrow, title and lead for inner pages
+│   ├── year-explorer.tsx  # Homepage answer, year checker and live API example (client)
+│   ├── february-card.tsx  # February of any year, 29th highlighted
+│   ├── compare-table.tsx  # year % 4 vs the Gregorian rule
+│   ├── terminal.tsx       # Dark request/response block
+│   ├── batch-checker.tsx  # Tools: batch checker (client)
+│   ├── decade-browser.tsx # Tools: decade browser (client)
+│   ├── contact-form.tsx   # Opens a pre-filled GitHub issue (client)
 │   ├── requests-counter.tsx   # Live API request counter with realtime updates
 │   └── structured-data.tsx    # Schema.org JSON-LD wrapper
 ├── lib/                   # Library code
@@ -260,16 +265,18 @@ export const GET = async (
 
 ### Component Development
 - Use TypeScript for all components
-- Leverage Tailwind CSS and DaisyUI utility classes
+- Use Tailwind utilities with the design-token colours (`bg-surface`, `bg-raised`, `text-ink`, `text-muted`, `border-line`, `bg-accent` …)
+- Coral fill (`bg-accent`) is reserved for February 29, the logo's fold and the `isLeapYear` boolean in code; `text-accent-text` is for developer links and section eyebrows only
 - Keep components in the `src/components/` directory
 - Use server components by default (this is Next.js App Router)
 - **Naming Convention**: Page components should be named descriptively (e.g., `HomePage`, `DocsPage`, `ToolsPage`, `ContactPage`)
 
 ### Styling
 - Tailwind CSS 4.x with PostCSS
-- DaisyUI for pre-built component classes
-- Custom CSS in `app/globals.css` if needed
-- Font variables: `--font-geist-sans`, `--font-geist-mono`
+- Design tokens live in `app/globals.css`: light values on `:root`, dark values under `prefers-color-scheme: dark`, exposed to Tailwind via `@theme inline`
+- Tokens mirror the IsLeapYear Design System artifact; change both together
+- Font utilities: `font-display`, `font-sans`, `font-mono`
+- Social images: `opengraph-image.tsx` per route (shared renderer in `lib/og.tsx`), with `twitter-image.tsx` re-exporting it
 
 ### Type Safety
 - Strict TypeScript mode enabled

@@ -1,77 +1,94 @@
 @import "tailwindcss";
 
-@plugin "@tailwindcss/typography";
-@plugin "daisyui" {
-  themes: garden --default;
-  /*, dim --prefersdark, dim;*/
+/* IsLeapYear Design System tokens. Light values on :root, dark values follow the system setting. */
+:root {
+  --surface: #f7f7f5;
+  --raised: #ffffff;
+  --cell: #f2f2ef;
+  --ink: #15151a;
+  --muted: #5f5f68;
+  --line: #e3e3de;
+  --line-strong: #8a8a84;
+  --accent: #ff5a36;
+  --accent-ink: #15151a;
+  --accent-text: #b8361a;
+  --wrong: #b42318;
+  --wrong-bg: #fff3f0;
+  --term: #15151a;
+  --term-ink: #ededea;
+  --term-muted: #9a9aa4;
+  --term-line: #2a2a31;
+  --term-accent: #ff8a6b;
+  --shadow-card:
+    0 1px 2px rgba(21, 21, 26, 0.05), 0 16px 40px rgba(21, 21, 26, 0.08);
+  color-scheme: light;
 }
 
-@plugin "daisyui/theme" {
-  name: "garden";
-  default: false;
-  prefersdark: false;
-  color-scheme: "light";
-  --color-base-100: oklch(92.951% 0.002 17.197);
-  --color-base-200: oklch(86.445% 0.002 17.197);
-  --color-base-300: oklch(79.938% 0.001 17.197);
-  --color-base-content: oklch(16.961% 0.001 17.32);
-  --color-primary: oklch(62.45% 0.278 3.836);
-  --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(48.495% 0.11 355.095);
-  --color-secondary-content: oklch(89.699% 0.022 355.095);
-  --color-accent: oklch(56.273% 0.054 154.39);
-  --color-accent-content: oklch(100% 0 0);
-  --color-neutral: oklch(24.155% 0.049 89.07);
-  --color-neutral-content: oklch(92.951% 0.002 17.197);
-  --color-info: oklch(72.06% 0.191 231.6);
-  --color-info-content: oklch(0% 0 0);
-  --color-success: oklch(64.8% 0.15 160);
-  --color-success-content: oklch(0% 0 0);
-  --color-warning: oklch(84.71% 0.199 83.87);
-  --color-warning-content: oklch(0% 0 0);
-  --color-error: oklch(71.76% 0.221 22.18);
-  --color-error-content: oklch(0% 0 0);
-  --radius-selector: 1rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #111114;
+    --raised: #1d1d22;
+    --cell: #27272e;
+    --ink: #ededea;
+    --muted: #a3a3ad;
+    --line: #2f2f37;
+    --line-strong: #74747f;
+    --accent: #ff7a5c;
+    --accent-ink: #15151a;
+    --accent-text: #ff9c84;
+    --wrong: #ff8a7a;
+    --wrong-bg: #2a1a18;
+    --term: #08080a;
+    --term-ink: #ededea;
+    --term-muted: #8c8c96;
+    --term-line: #24242a;
+    --term-accent: #ff9c84;
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.02);
+    color-scheme: dark;
+  }
 }
 
-@plugin "daisyui/theme" {
-  name: "dim";
-  default: false;
-  prefersdark: false;
-  color-scheme: "dark";
-  --color-base-100: oklch(30.857% 0.023 264.149);
-  --color-base-200: oklch(28.036% 0.019 264.182);
-  --color-base-300: oklch(26.346% 0.018 262.177);
-  --color-base-content: oklch(82.901% 0.031 222.959);
-  --color-primary: oklch(86.133% 0.141 139.549);
-  --color-primary-content: oklch(17.226% 0.028 139.549);
-  --color-secondary: oklch(73.375% 0.165 35.353);
-  --color-secondary-content: oklch(14.675% 0.033 35.353);
-  --color-accent: oklch(74.229% 0.133 311.379);
-  --color-accent-content: oklch(14.845% 0.026 311.379);
-  --color-neutral: oklch(24.731% 0.02 264.094);
-  --color-neutral-content: oklch(82.901% 0.031 222.959);
-  --color-info: oklch(86.078% 0.142 206.182);
-  --color-info-content: oklch(17.215% 0.028 206.182);
-  --color-success: oklch(86.171% 0.142 166.534);
-  --color-success-content: oklch(17.234% 0.028 166.534);
-  --color-warning: oklch(86.163% 0.142 94.818);
-  --color-warning-content: oklch(17.232% 0.028 94.818);
-  --color-error: oklch(82.418% 0.099 33.756);
-  --color-error-content: oklch(16.483% 0.019 33.756);
-  --radius-selector: 1rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-cell: var(--cell);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-wrong: var(--wrong);
+  --color-wrong-bg: var(--wrong-bg);
+  --color-term: var(--term);
+  --color-term-ink: var(--term-ink);
+  --color-term-muted: var(--term-muted);
+  --color-term-line: var(--term-line);
+  --color-term-accent: var(--term-accent);
+  --shadow-card: var(--shadow-card);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display:
+    var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
