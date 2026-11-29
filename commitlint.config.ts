@@ -2,6 +2,7 @@ import { RuleConfigSeverity, type UserConfig } from "@commitlint/types";
 
 const config: UserConfig = {
   extends: ["@commitlint/config-conventional"],
+  ignores: [(message) => message.startsWith("chore(release):")],
   rules: {
     "type-enum": [
       RuleConfigSeverity.Error,

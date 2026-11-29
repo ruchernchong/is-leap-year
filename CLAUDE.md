@@ -53,7 +53,7 @@ Configuration (`.releaserc.json`):
 - Analyze commits and determine version bump
 - Generate CHANGELOG.md
 - Create GitHub releases
-- Commit updated files with `chore(release): version [skip ci]`
+- Commit updated files with `chore: release version [skip ci]`
 
 Commitlint configuration (`commitlint.config.ts`):
 - Enforces conventional commit format
