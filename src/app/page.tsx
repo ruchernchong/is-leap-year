@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import Image from "next/image";
 import type { SoftwareApplication, WithContext } from "schema-dts";
 import { CodeBlock } from "@/components/code-block";
@@ -38,8 +39,15 @@ const structuredData: WithContext<SoftwareApplication> = {
   softwareVersion: packageJson.version,
 };
 
+// Initial snapshot only; RequestsCounter receives live updates via realtime
+const getCachedTotalRequests = unstable_cache(
+  getTotalRequests,
+  ["requests:total"],
+  { revalidate: 60 },
+);
+
 const HomePage = async () => {
-  const totalRequests = await getTotalRequests();
+  const totalRequests = await getCachedTotalRequests();
 
   return (
     <>
