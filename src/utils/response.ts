@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { incrementRequests } from "./requests";
 
 type ApiResponse<T> = {
@@ -14,7 +14,7 @@ type ApiResponse<T> = {
 };
 
 export const successResponse = <T>(data: T): NextResponse<ApiResponse<T>> => {
-  incrementRequests();
+  after(incrementRequests);
 
   return NextResponse.json(
     {

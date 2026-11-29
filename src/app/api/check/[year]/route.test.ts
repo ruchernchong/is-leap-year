@@ -1,6 +1,11 @@
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
+
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: vi.fn(),
+}));
 
 const checkYear = async (year: string) => {
   const request = new NextRequest(`http://localhost:3000/api/check/${year}`);
@@ -17,6 +22,7 @@ describe("GET /api/check/[year]", () => {
       { year: "2023", isLeap: false, days: 28, nextLeap: 2024 },
       { year: "1900", isLeap: false, days: 28, nextLeap: 1904 },
       { year: "2000", isLeap: true, days: 29, nextLeap: 2004 },
+      { year: "2096", isLeap: true, days: 29, nextLeap: 2104 },
     ];
 
     validCases.forEach(({ year, isLeap, days, nextLeap }) => {

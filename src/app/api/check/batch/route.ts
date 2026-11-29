@@ -40,7 +40,7 @@ export const POST = async (request: NextRequest) => {
         yearChecked: year,
         isLeapYear,
         daysInFebruary: isLeapYear ? 29 : 28,
-        nextLeapYear: isLeapYear ? year + 4 : findNextGregorianLeapYear(year),
+        nextLeapYear: findNextGregorianLeapYear(year),
       };
     });
 

@@ -13,12 +13,14 @@ export const metadata: Metadata = {
       "Get in touch with the IsLeapYear team. Questions about our API? Need support? We're here to help.",
     url: "/contact",
     type: "website",
+    images: ["/opengraph-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: `Contact Us | ${BRAND_NAME}`,
     description:
       "Get in touch with the IsLeapYear team. Questions about our API? Need support? We're here to help.",
+    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/contact",
