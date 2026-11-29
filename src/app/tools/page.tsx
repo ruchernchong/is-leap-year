@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import type { WebPage, WithContext } from "schema-dts";
 import { CodeBlock } from "@/components/code-block";
@@ -16,12 +17,14 @@ export const metadata: Metadata = {
       "Free leap year calculator, batch tester, and developer code snippets. Test multiple years and explore leap year facts.",
     url: "/tools",
     type: "website",
+    images: ["/opengraph-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: `Leap Year Tools & Calculator | ${BRAND_NAME}`,
     description:
       "Free leap year calculator, batch tester, and developer code snippets. Test multiple years and explore leap year facts.",
+    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/tools",
@@ -29,6 +32,9 @@ export const metadata: Metadata = {
 };
 
 const ToolsPage = async () => {
+  "use cache";
+  cacheLife("max");
+
   // Get some facts about the current year
   const currentYear = new Date().getFullYear();
   const leapYearFacts = getLeapYearFacts(currentYear);

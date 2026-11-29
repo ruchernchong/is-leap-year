@@ -1,7 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { after } from "next/server";
+import { describe, expect, it, vi } from "vitest";
+import { incrementRequests } from "./requests";
 import { errorResponse, successResponse } from "./response";
 
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: vi.fn(),
+}));
+
 describe("successResponse", () => {
+  it("should schedule request counting after the response", () => {
+    successResponse({ result: true });
+
+    expect(after).toHaveBeenCalledWith(incrementRequests);
+  });
+
   it("should return a NextResponse with status 200", async () => {
     const data = { result: true, year: 2024 };
     const response = successResponse(data);

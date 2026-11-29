@@ -106,6 +106,8 @@ describe("findNextGregorianLeapYear", () => {
   it("should skip century years that are not divisible by 400", () => {
     expect(findNextGregorianLeapYear(1897)).toBe(1904); // Skips 1900
     expect(findNextGregorianLeapYear(2097)).toBe(2104); // Skips 2100
+    expect(findNextGregorianLeapYear(2096)).toBe(2104); // Leap year before 2100
+    expect(findNextGregorianLeapYear(1896)).toBe(1904); // Leap year before 1900
   });
 
   it("should handle years divisible by 400", () => {

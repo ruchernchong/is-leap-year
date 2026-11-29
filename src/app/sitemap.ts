@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
+import { cacheLife } from "next/cache";
 import { DOMAIN_NAME } from "@/constants";
 
-const sitemap = (): MetadataRoute.Sitemap => {
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
+  "use cache";
+  cacheLife("max");
+
   const baseUrl = `https://${DOMAIN_NAME}`;
   const lastModified = new Date();
 

@@ -1,3 +1,18 @@
+## [1.1.3](https://github.com/ruchernchong/is-leap-year/compare/v1.1.2...v1.1.3) (2026-11-29)
+
+### Bug Fixes
+
+* drop unneeded unstable_rethrow ([348586a](https://github.com/ruchernchong/is-leap-year/commit/348586a9dec5556199de71cea957255af364d467))
+* run request tracking in after() ([1a3db06](https://github.com/ruchernchong/is-leap-year/commit/1a3db065b0cc9b2b0b215053b60e2780c88e7ebd))
+* server-render json-ld and fix page metadata ([66e240f](https://github.com/ruchernchong/is-leap-year/commit/66e240fc7ec2088253285c2ad9a0aa0524c9386c))
+* skip century years in next leap year ([b722d9f](https://github.com/ruchernchong/is-leap-year/commit/b722d9fbd1430e88f93c8a4db9c966e297365627))
+* unblock release notes and changelog commit ([cd4e293](https://github.com/ruchernchong/is-leap-year/commit/cd4e29349acaee04ece5fbbcf8e2321d898f80f8))
+
+### Performance Improvements
+
+* enable cache components ([3d2db18](https://github.com/ruchernchong/is-leap-year/commit/3d2db18ab2ac8ba9661b7fe4c0dea8fd034d6ef0))
+* prerender homepage and llms.txt ([21fc464](https://github.com/ruchernchong/is-leap-year/commit/21fc464b71f9447c8e70e284cf4b8e6f7043ea40))
+
 ## <small>1.1.2 (2025-12-04)</small>
 
 * fix: patch CVE-2025-55182 RCE ([34b5b86](https://github.com/ruchernchong/is-leap-year/commit/34b5b86))
