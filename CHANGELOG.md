@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/ruchernchong/is-leap-year/compare/v1.4.0...v1.4.1) (2026-11-29)
+
+### Bug Fixes
+
+* refresh cached request count after each call ([437d540](https://github.com/ruchernchong/is-leap-year/commit/437d540b901e44211e444833e15df350ce65d3c7))
+
 ## [1.4.0](https://github.com/ruchernchong/is-leap-year/compare/v1.3.0...v1.4.0) (2026-11-29)
 
 ### Features
