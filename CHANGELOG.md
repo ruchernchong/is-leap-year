@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/ruchernchong/is-leap-year/compare/v1.2.0...v1.3.0) (2026-11-29)
+
+### Features
+
+* add interaction states and motion ([2546edd](https://github.com/ruchernchong/is-leap-year/commit/2546edda523b59445045f0d06ba5e1bc005873c6))
+
 ## [1.2.0](https://github.com/ruchernchong/is-leap-year/compare/v1.1.4...v1.2.0) (2026-11-29)
 
 ### Features
