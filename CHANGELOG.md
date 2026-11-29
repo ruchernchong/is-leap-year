@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/ruchernchong/is-leap-year/compare/v1.3.0...v1.4.0) (2026-11-29)
+
+### Features
+
+* mark the current section in the docs sidebar ([3ba4ef8](https://github.com/ruchernchong/is-leap-year/commit/3ba4ef863f6f033d44c408540ec5bb3e528f6352))
+
 ## [1.3.0](https://github.com/ruchernchong/is-leap-year/compare/v1.2.0...v1.3.0) (2026-11-29)
 
 ### Features
