@@ -41,8 +41,8 @@ Configured hooks:
 
 Commitlint enforces conventional commits:
 - Valid types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
-- Format: `type(scope): subject` (max 100 chars)
-- Example: `feat(api): add batch year validation endpoint`
+- Format: `type: subject` (max 100 chars)
+- Example: `feat: add batch year validation endpoint`
 
 ### Release Automation
 Uses semantic-release for automated versioning and changelog generation:
@@ -55,7 +55,7 @@ Configuration (`.releaserc.json`):
 - Create GitHub releases
 - Commit updated files with `chore(release): version [skip ci]`
 
-Commitlint configuration (`.commitlintrc.json`):
+Commitlint configuration (`commitlint.config.ts`):
 - Enforces conventional commit format
 - Validates commit messages via commit-msg hook
 

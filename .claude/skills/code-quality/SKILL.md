@@ -129,17 +129,17 @@ npx --no -- commitlint --edit ${1}
 
 **Valid commit format:**
 ```
-type(scope): subject
+type: subject
 
 # Examples:
-feat(api): add batch year validation endpoint
+feat: add batch year validation endpoint
 fix(ui): correct mobile navigation layout
 docs(readme): update installation instructions
 ```
 
 ## Commitlint Configuration
 
-Located in `.commitlintrc.json`:
+Located in `commitlint.config.ts`:
 
 ### Valid Types
 
@@ -285,7 +285,7 @@ Install the official Biome extension:
 
 ### "Commit message doesn't follow convention"
 
-Format: `type(scope): subject`
+Format: `type: subject`
 
 Example:
 ```bash
@@ -312,7 +312,7 @@ git commit -m "fix(api): handle invalid year parameters"
 
 2. **Let hooks work:** Don't bypass with `--no-verify` unless emergency
 
-3. **Write conventional commits:** Follow the type(scope): subject format
+3. **Write conventional commits:** Follow the type: subject format
 
 4. **Fix issues immediately:** Don't accumulate linting errors
 
@@ -343,7 +343,7 @@ GitHub Actions runs checks on all PRs:
 - This project uses **pnpm**, not npm/yarn/bun
 - Biome configuration is in `biome.json`
 - Git hooks are in `.husky/` directory
-- Commitlint config is in `.commitlintrc.json`
+- Commitlint config is in `commitlint.config.ts`
 - All hooks run automatically on commit
 - Biome is faster and simpler than ESLint + Prettier combined
 - The project maintains strict code quality standards
