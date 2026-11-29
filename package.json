@@ -53,5 +53,16 @@
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,jsonc}": "biome check --write"
   },
-  "packageManager": "pnpm@11.1.2"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.13.1",
+      "onFail": "download"
+    }
+  }
 }
