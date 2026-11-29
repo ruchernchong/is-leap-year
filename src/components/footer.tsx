@@ -5,7 +5,7 @@ import { BRAND_NAME } from "@/constants";
 export const Footer = async () => {
   return (
     <div className="bg-base-200">
-      <footer className="footer sm:footer-horizontal container mx-auto bg-base-200 p-10 text-base-content">
+      <footer className="footer sm:footer-horizontal bg-base-200 text-base-content container mx-auto p-10">
         <aside>
           <Image
             src="/logo.svg"
@@ -61,7 +61,7 @@ export const Footer = async () => {
           </Link>
         </nav>
       </footer>
-      <footer className="footer sm:footer-horizontal footer-center bg-base-200 p-4 text-base-content">
+      <footer className="footer sm:footer-horizontal footer-center bg-base-200 text-base-content p-4">
         <aside className="container mx-auto max-w-7xl">
           <p>
             Copyright © {new Date().getFullYear()} - All rights reserved by{" "}

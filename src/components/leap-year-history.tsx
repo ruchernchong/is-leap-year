@@ -1,11 +1,11 @@
 export const LeapYearHistory = () => {
   return (
-    <div className="rounded-box border border-gray-800 bg-accent-content p-6">
-      <h2 className="mb-4 font-bold text-2xl">The History of Leap Years</h2>
+    <div className="rounded-box bg-accent-content border border-gray-800 p-6">
+      <h2 className="mb-4 text-2xl font-bold">The History of Leap Years</h2>
 
       <div className="space-y-6">
         <div>
-          <h3 className="mb-2 font-bold text-red-500 text-xl">
+          <h3 className="mb-2 text-xl font-bold text-red-500">
             Ancient Origins
           </h3>
           <p className="text-gray-600">
@@ -17,7 +17,7 @@ export const LeapYearHistory = () => {
         </div>
 
         <div>
-          <h3 className="mb-2 font-bold text-red-500 text-xl">
+          <h3 className="mb-2 text-xl font-bold text-red-500">
             Julian Calendar
           </h3>
           <p className="text-gray-600">
@@ -29,7 +29,7 @@ export const LeapYearHistory = () => {
         </div>
 
         <div>
-          <h3 className="mb-2 font-bold text-red-500 text-xl">
+          <h3 className="mb-2 text-xl font-bold text-red-500">
             Gregorian Reform
           </h3>
           <p className="text-gray-600">
@@ -43,7 +43,7 @@ export const LeapYearHistory = () => {
         </div>
 
         <div>
-          <h3 className="mb-2 font-bold text-red-500 text-xl">
+          <h3 className="mb-2 text-xl font-bold text-red-500">
             Adoption Timeline
           </h3>
           <p className="text-gray-600">
@@ -57,7 +57,7 @@ export const LeapYearHistory = () => {
         </div>
 
         <div>
-          <h3 className="mb-2 font-bold text-red-500 text-xl">
+          <h3 className="mb-2 text-xl font-bold text-red-500">
             Modern Accuracy
           </h3>
           <p className="text-gray-600">
@@ -70,7 +70,7 @@ export const LeapYearHistory = () => {
       </div>
 
       <div className="mt-6">
-        <h3 className="mb-2 font-bold text-xl">Fun Leap Year Facts</h3>
+        <h3 className="mb-2 text-xl font-bold">Fun Leap Year Facts</h3>
         <ul className="list-inside list-disc space-y-2 text-gray-600">
           <li>
             Leap year babies (born on February 29) are sometimes called

@@ -28,7 +28,7 @@ export const Navbar = () => (
               />
             </svg>
           </button>
-          <ul className="menu menu-sm dropdown-content z-[1] mt-3 w-52 rounded-box bg-base-100 p-2 shadow">
+          <ul className="menu menu-sm dropdown-content rounded-box bg-base-100 z-[1] mt-3 w-52 p-2 shadow">
             <li>
               <Link href="/">Home</Link>
             </li>
@@ -48,7 +48,7 @@ export const Navbar = () => (
             height={32}
             className="h-8 w-8"
           />
-          <span className="font-bold text-xl">{BRAND_NAME}</span>
+          <span className="text-xl font-bold">{BRAND_NAME}</span>
         </Link>
       </div>
       <div className="navbar-center hidden lg:flex">

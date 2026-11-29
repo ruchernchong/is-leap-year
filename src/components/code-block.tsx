@@ -13,10 +13,10 @@ export const CodeBlock = ({ code, language, title }: Props) => (
           <div className="h-3 w-3 rounded-full bg-yellow-500" />
           <div className="h-3 w-3 rounded-full bg-green-500" />
         </div>
-        <span className="text-gray-300 text-sm">{title}</span>
+        <span className="text-sm text-gray-300">{title}</span>
       </div>
     )}
-    <pre className="overflow-x-auto bg-accent-content p-4">
+    <pre className="bg-accent-content overflow-x-auto p-4">
       <code className={`language-${language}`}>{code}</code>
     </pre>
   </div>

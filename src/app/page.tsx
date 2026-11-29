@@ -56,7 +56,7 @@ const HomePage = async () => {
             className="h-32 w-32"
           />
         </div>
-        <h1 className="mb-6 font-bold text-5xl tracking-tight">
+        <h1 className="mb-6 text-5xl font-bold tracking-tight">
           Say Goodbye to Leap Year Confusion, Forever.
         </h1>
         <p className="mb-12 text-2xl">
@@ -84,7 +84,7 @@ const HomePage = async () => {
       <section className="py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div>
-            <h3 className="mb-4 font-bold text-2xl text-red-500">
+            <h3 className="mb-4 text-2xl font-bold text-red-500">
               The API Endpoint
             </h3>
             <CodeBlock
@@ -104,7 +104,7 @@ const HomePage = async () => {
             />
           </div>
           <div>
-            <h3 className="mb-4 font-bold text-2xl text-red-500">
+            <h3 className="mb-4 text-2xl font-bold text-red-500">
               Implementation Example
             </h3>
             <CodeBlock
@@ -126,57 +126,57 @@ const HomePage = async () => {
       </section>
       {/* Features Section */}
       <section className="py-20">
-        <h2 className="mb-16 text-center font-bold text-4xl">Features</h2>
+        <h2 className="mb-16 text-center text-4xl font-bold">Features</h2>
 
         <div className="grid gap-8 md:grid-cols-3">
-          <div className="rounded-box border border-gray-800 bg-accent-content p-6">
+          <div className="rounded-box bg-accent-content border border-gray-800 p-6">
             <div className="mb-4 text-4xl text-red-500">⚡</div>
-            <h3 className="mb-2 font-bold text-xl">Quantum-Powered</h3>
+            <h3 className="mb-2 text-xl font-bold">Quantum-Powered</h3>
             <p className="text-gray-600">
               Our proprietary Quantum LeapCore™ Engine consults astronomical
               data and calculates leap years with 99.9999% accuracy.
             </p>
           </div>
 
-          <div className="rounded-box border border-gray-800 bg-accent-content p-6">
+          <div className="rounded-box bg-accent-content border border-gray-800 p-6">
             <div className="mb-4 text-4xl text-red-500">🔒</div>
-            <h3 className="mb-2 font-bold text-xl">Ultra Secure</h3>
+            <h3 className="mb-2 text-xl font-bold">Ultra Secure</h3>
             <p className="text-gray-600">
               Military-grade encryption ensures your leap year status remains
               confidential from competitors.
             </p>
           </div>
 
-          <div className="rounded-box border border-gray-800 bg-accent-content p-6">
+          <div className="rounded-box bg-accent-content border border-gray-800 p-6">
             <div className="mb-4 text-4xl text-red-500">🚀</div>
-            <h3 className="mb-2 font-bold text-xl">Hyper Scalable</h3>
+            <h3 className="mb-2 text-xl font-bold">Hyper Scalable</h3>
             <p className="text-gray-600">
               Built on top of serverless technology to handle billions of leap
               year checks per second.
             </p>
           </div>
 
-          <div className="rounded-box border border-gray-800 bg-accent-content p-6">
+          <div className="rounded-box bg-accent-content border border-gray-800 p-6">
             <div className="mb-4 text-4xl text-red-500">🌐</div>
-            <h3 className="mb-2 font-bold text-xl">Multi-Calendar Support</h3>
+            <h3 className="mb-2 text-xl font-bold">Multi-Calendar Support</h3>
             <p className="text-gray-600">
               Supports Gregorian, Julian, Hebrew, and Mayan calendar systems for
               truly global applications.
             </p>
           </div>
 
-          <div className="rounded-box border border-gray-800 bg-accent-content p-6">
+          <div className="rounded-box bg-accent-content border border-gray-800 p-6">
             <div className="mb-4 text-4xl text-red-500">📊</div>
-            <h3 className="mb-2 font-bold text-xl">Detailed Analytics</h3>
+            <h3 className="mb-2 text-xl font-bold">Detailed Analytics</h3>
             <p className="text-gray-600">
               Track your leap year API usage across all your applications with
               our comprehensive dashboard.
             </p>
           </div>
 
-          <div className="rounded-box border border-gray-800 bg-accent-content p-6">
+          <div className="rounded-box bg-accent-content border border-gray-800 p-6">
             <div className="mb-4 text-4xl text-red-500">💸</div>
-            <h3 className="mb-2 font-bold text-xl">ROI Guaranteed</h3>
+            <h3 className="mb-2 text-xl font-bold">ROI Guaranteed</h3>
             <p className="text-gray-600">
               Our enterprise customers report a 400% ROI from preventing leap
               year-related disasters.
@@ -186,7 +186,7 @@ const HomePage = async () => {
       </section>
       {/* History Section */}
       <section className="py-20">
-        <h2 className="mb-12 text-center font-bold text-4xl">
+        <h2 className="mb-12 text-center text-4xl font-bold">
           Understanding Leap Years:{" "}
           <span className="text-red-500">A Historical Perspective</span>
         </h2>
@@ -194,10 +194,10 @@ const HomePage = async () => {
       </section>
       {/* The Real Solution Section */}
       <section className="py-20">
-        <h2 className="mb-8 font-bold text-4xl">
+        <h2 className="mb-8 text-4xl font-bold">
           The <span className="text-red-500">Actual</span> Solution
         </h2>
-        <p className="mb-8 text-gray-600 text-xl">
+        <p className="mb-8 text-xl text-gray-600">
           Of course, all of this is completely unnecessary. Here's how you
           actually check for a leap year:
         </p>

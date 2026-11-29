@@ -46,10 +46,10 @@ const DocsPage = () => {
       <StructuredData data={structuredData} />
       {/* API Documentation Content */}
       <div className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="mb-8 font-bold text-4xl">API Documentation</h1>
+        <h1 className="mb-8 text-4xl font-bold">API Documentation</h1>
 
         <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 font-bold text-2xl">Overview</h2>
+          <h2 className="mb-4 text-2xl font-bold">Overview</h2>
           <p className="mb-4 text-gray-600">
             The IsLeapYear API provides a simple and reliable way to determine
             if a given year is a leap year. Our sophisticated algorithms take
@@ -63,15 +63,15 @@ const DocsPage = () => {
           </p>
         </div>
         <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 font-bold text-2xl">Authentication</h2>
+          <h2 className="mb-4 text-2xl font-bold">Authentication</h2>
           <p className="mb-4 text-gray-600">
             No authentication is required for public API endpoints.
           </p>
         </div>
         <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 font-bold text-2xl">Endpoints</h2>
+          <h2 className="mb-4 text-2xl font-bold">Endpoints</h2>
           <div className="mb-8">
-            <h3 className="mb-2 font-bold text-xl">GET /check</h3>
+            <h3 className="mb-2 text-xl font-bold">GET /check</h3>
             <p className="mb-4 text-gray-600">
               Returns information about the current year's leap year status.
             </p>
@@ -92,7 +92,7 @@ const DocsPage = () => {
             />
           </div>
           <div className="mb-8">
-            <h3 className="mb-2 font-bold text-xl">GET /check/{"{year}"}</h3>
+            <h3 className="mb-2 text-xl font-bold">GET /check/{"{year}"}</h3>
             <p className="mb-4 text-gray-600">
               Returns information about a specific year's leap year status.
             </p>
@@ -125,7 +125,7 @@ const DocsPage = () => {
             />
           </div>
           <div className="mb-8">
-            <h3 className="mb-2 font-bold text-xl">POST /check/batch</h3>
+            <h3 className="mb-2 text-xl font-bold">POST /check/batch</h3>
             <p className="mb-4 text-gray-600">
               Checks multiple years at once for more efficient processing.
             </p>
@@ -180,7 +180,7 @@ const DocsPage = () => {
             />
           </div>
           <div className="mb-8">
-            <h3 className="mb-2 font-bold text-xl">GET /stats/range</h3>
+            <h3 className="mb-2 text-xl font-bold">GET /stats/range</h3>
             <p className="mb-4 text-gray-600">
               Returns statistics about leap years within a specified date range.
             </p>
@@ -220,7 +220,7 @@ const DocsPage = () => {
             />
           </div>
           <div className="mb-8">
-            <h3 className="mb-2 font-bold text-xl">GET /stats/distribution</h3>
+            <h3 className="mb-2 text-xl font-bold">GET /stats/distribution</h3>
             <p className="mb-4 text-gray-600">
               Returns detailed statistics about leap years by decade within a
               specified date range.
@@ -306,7 +306,7 @@ const DocsPage = () => {
           </div>
 
           <div className="mb-8">
-            <h3 className="mb-2 font-bold text-xl">
+            <h3 className="mb-2 text-xl font-bold">
               GET /calendar/{"{type}"}/check/{"{year}"}
             </h3>
             <p className="mb-4 text-gray-600">
@@ -343,39 +343,39 @@ const DocsPage = () => {
         </div>
 
         <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 font-bold text-2xl">Response Format</h2>
+          <h2 className="mb-4 text-2xl font-bold">Response Format</h2>
 
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <th className="px-4 py-2 font-bold">Field</th>
                 <th className="px-4 py-2 font-bold">Type</th>
                 <th className="px-4 py-2 font-bold">Description</th>
               </tr>
             </thead>
             <tbody className="text-gray-600">
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <td className="px-4 py-2 font-mono">isLeapYear</td>
                 <td className="px-4 py-2">Boolean</td>
                 <td className="px-4 py-2">
                   Whether the specified year is a leap year
                 </td>
               </tr>
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <td className="px-4 py-2 font-mono">daysInFebruary</td>
                 <td className="px-4 py-2">Integer</td>
                 <td className="px-4 py-2">
                   Number of days in February for the specified year
                 </td>
               </tr>
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <td className="px-4 py-2 font-mono">nextLeapYear</td>
                 <td className="px-4 py-2">Integer</td>
                 <td className="px-4 py-2">
                   The next leap year after the specified year
                 </td>
               </tr>
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <td className="px-4 py-2 font-mono">yearChecked</td>
                 <td className="px-4 py-2">Integer</td>
                 <td className="px-4 py-2">The year that was checked</td>
@@ -385,7 +385,7 @@ const DocsPage = () => {
         </div>
 
         <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 font-bold text-2xl">Rate Limits</h2>
+          <h2 className="mb-4 text-2xl font-bold">Rate Limits</h2>
 
           <p className="mb-4 text-gray-600">
             To ensure service stability, the API has a default rate limit of 100
@@ -394,24 +394,24 @@ const DocsPage = () => {
         </div>
 
         <div className="rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 font-bold text-2xl">Error Codes</h2>
+          <h2 className="mb-4 text-2xl font-bold">Error Codes</h2>
 
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <th className="px-4 py-2 font-bold">Status Code</th>
                 <th className="px-4 py-2 font-bold">Error</th>
                 <th className="px-4 py-2 font-bold">Description</th>
               </tr>
             </thead>
             <tbody className="text-gray-600">
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <td className="px-4 py-2">400</td>
                 <td className="px-4 py-2">Bad Request</td>
                 <td className="px-4 py-2">Invalid request parameters</td>
               </tr>
 
-              <tr className="border-gray-800 border-b">
+              <tr className="border-b border-gray-800">
                 <td className="px-4 py-2">429</td>
                 <td className="px-4 py-2">Too Many Requests</td>
                 <td className="px-4 py-2">Rate limit exceeded</td>
@@ -429,10 +429,10 @@ const DocsPage = () => {
 
         {/* Libraries Section */}
         <div className="mt-12">
-          <h2 className="mb-6 font-bold text-2xl">Client Libraries</h2>
+          <h2 className="mb-6 text-2xl font-bold">Client Libraries</h2>
 
           <div className="rounded-lg border border-gray-800 p-6">
-            <h3 className="mb-4 font-bold text-xl">JavaScript</h3>
+            <h3 className="mb-4 text-xl font-bold">JavaScript</h3>
             <CodeBlock
               language="javascript"
               title="Usage"
