@@ -266,7 +266,7 @@ export const GET = async (
 ### Component Development
 - Use TypeScript for all components
 - Use Tailwind utilities with the design-token colours (`bg-surface`, `bg-raised`, `text-ink`, `text-muted`, `border-line`, `bg-accent` …)
-- Coral (`accent`) is reserved for February 29, the logo's fold and the `isLeapYear` boolean in code
+- Coral fill (`bg-accent`) is reserved for February 29, the logo's fold and the `isLeapYear` boolean in code; `text-accent-text` is for developer links and section eyebrows only
 - Keep components in the `src/components/` directory
 - Use server components by default (this is Next.js App Router)
 - **Naming Convention**: Page components should be named descriptively (e.g., `HomePage`, `DocsPage`, `ToolsPage`, `ContactPage`)

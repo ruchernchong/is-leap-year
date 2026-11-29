@@ -300,7 +300,11 @@ const DocsPage = () => {
               head={["Field", "Type", "Description"]}
               rows={[
                 ["isLeapYear", "boolean", "Whether the year is a leap year."],
-                ["daysInFebruary", "integer", "28 or 29."],
+                [
+                  "daysInFebruary",
+                  "integer",
+                  "28 or 29. Hebrew and Chinese checks return 0, since they have no February.",
+                ],
                 [
                   "nextLeapYear",
                   "integer",
