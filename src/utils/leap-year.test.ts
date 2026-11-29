@@ -54,48 +54,39 @@ describe("isJulianLeapYear", () => {
 });
 
 describe("isHebrewLeapYear", () => {
-  it("should return true for years in the Metonic cycle pattern", () => {
-    expect(isHebrewLeapYear(3)).toBe(true);
-    expect(isHebrewLeapYear(6)).toBe(true);
-    expect(isHebrewLeapYear(8)).toBe(true);
-    expect(isHebrewLeapYear(11)).toBe(true);
-    expect(isHebrewLeapYear(14)).toBe(true);
-    expect(isHebrewLeapYear(17)).toBe(true);
-    expect(isHebrewLeapYear(22)).toBe(true); // 22 % 19 = 3
+  it("should return true for Hebrew leap years", () => {
+    expect(isHebrewLeapYear(5779)).toBe(true);
+    expect(isHebrewLeapYear(5782)).toBe(true);
+    expect(isHebrewLeapYear(5784)).toBe(true);
+    expect(isHebrewLeapYear(5787)).toBe(true);
   });
 
-  it("should return false for years not in the Metonic cycle pattern", () => {
-    expect(isHebrewLeapYear(1)).toBe(false);
-    expect(isHebrewLeapYear(2)).toBe(false);
-    expect(isHebrewLeapYear(4)).toBe(false);
-    expect(isHebrewLeapYear(5)).toBe(false);
+  it("should return false for Hebrew common years", () => {
+    expect(isHebrewLeapYear(5783)).toBe(false);
+    expect(isHebrewLeapYear(5785)).toBe(false);
+    expect(isHebrewLeapYear(5786)).toBe(false);
   });
 
-  it("should follow the 19-year cycle", () => {
-    expect(isHebrewLeapYear(22)).toBe(isHebrewLeapYear(3)); // 22 % 19 = 3
-    expect(isHebrewLeapYear(25)).toBe(isHebrewLeapYear(6)); // 25 % 19 = 6
+  it("should treat the 19th year of the Metonic cycle as a leap year", () => {
+    expect(isHebrewLeapYear(5776)).toBe(true); // 5776 % 19 = 0
+    expect(isHebrewLeapYear(19)).toBe(true);
   });
 });
 
 describe("isChineseLeapYear", () => {
-  it("should return true for years in the Chinese calendar pattern", () => {
-    expect(isChineseLeapYear(3)).toBe(true);
-    expect(isChineseLeapYear(6)).toBe(true);
-    expect(isChineseLeapYear(9)).toBe(true);
-    expect(isChineseLeapYear(11)).toBe(true);
-    expect(isChineseLeapYear(14)).toBe(true);
-    expect(isChineseLeapYear(17)).toBe(true);
+  it("should return true for Chinese years with a leap month", () => {
+    expect(isChineseLeapYear(1984)).toBe(true);
+    expect(isChineseLeapYear(2020)).toBe(true);
+    expect(isChineseLeapYear(2023)).toBe(true);
+    expect(isChineseLeapYear(2025)).toBe(true);
+    expect(isChineseLeapYear(2028)).toBe(true);
   });
 
-  it("should return false for years not in the pattern", () => {
-    expect(isChineseLeapYear(1)).toBe(false);
-    expect(isChineseLeapYear(2)).toBe(false);
-    expect(isChineseLeapYear(4)).toBe(false);
-  });
-
-  it("should follow the 19-year cycle", () => {
-    expect(isChineseLeapYear(22)).toBe(isChineseLeapYear(3)); // 22 % 19 = 3
-    expect(isChineseLeapYear(25)).toBe(isChineseLeapYear(6)); // 25 % 19 = 6
+  it("should return false for Chinese years without a leap month", () => {
+    expect(isChineseLeapYear(1985)).toBe(false);
+    expect(isChineseLeapYear(2021)).toBe(false);
+    expect(isChineseLeapYear(2024)).toBe(false);
+    expect(isChineseLeapYear(2026)).toBe(false);
   });
 });
 

@@ -48,10 +48,14 @@ export const GET = async (
 
   if (type.toLowerCase() === "hebrew") {
     calendarInfo.hebrew_months = isLeapYear ? 13 : 12;
-    calendarInfo.current_metonic_cycle_year = year % 19;
+    calendarInfo.current_metonic_cycle_year = ((year - 1) % 19) + 1;
   } else if (type.toLowerCase() === "chinese") {
     calendarInfo.lunar_months = isLeapYear ? 13 : 12;
     calendarInfo.zodiac_animal = [
+      "Monkey",
+      "Rooster",
+      "Dog",
+      "Pig",
       "Rat",
       "Ox",
       "Tiger",
@@ -60,10 +64,6 @@ export const GET = async (
       "Snake",
       "Horse",
       "Goat",
-      "Monkey",
-      "Rooster",
-      "Dog",
-      "Pig",
     ][year % 12];
   }
 
