@@ -50,10 +50,10 @@ const ToolsPage = async () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <StructuredData data={structuredData} />
-      <h1 className="mb-8 font-bold text-4xl">Leap Year Tools</h1>
+      <h1 className="mb-8 text-4xl font-bold">Leap Year Tools</h1>
 
       <div className="mb-12">
-        <p className="mb-6 text-gray-600 text-xl">
+        <p className="mb-6 text-xl text-gray-600">
           Explore our collection of tools for working with leap years in your
           applications. These tools demonstrate the capabilities of our API and
           provide useful functionality for developers and users alike.
@@ -62,7 +62,7 @@ const ToolsPage = async () => {
 
       <div className="mb-16 grid gap-12 md:grid-cols-2">
         <div>
-          <h2 className="mb-6 font-bold text-2xl">Leap Year Calculator</h2>
+          <h2 className="mb-6 text-2xl font-bold">Leap Year Calculator</h2>
           <p className="mb-6 text-gray-600">
             Check if any year is a leap year using our simple calculator. Just
             enter a year between 1582 (when the Gregorian calendar was
@@ -71,7 +71,7 @@ const ToolsPage = async () => {
         </div>
 
         <div>
-          <h2 className="mb-6 font-bold text-2xl">Leap Year Calendar</h2>
+          <h2 className="mb-6 text-2xl font-bold">Leap Year Calendar</h2>
           <p className="mb-6 text-gray-600">
             Visualize leap years across decades with our interactive calendar.
             Green cells indicate leap years, and you can navigate between
@@ -81,7 +81,7 @@ const ToolsPage = async () => {
       </div>
 
       <div className="mb-16">
-        <h2 className="mb-6 font-bold text-2xl">Batch Leap Year Testing</h2>
+        <h2 className="mb-6 text-2xl font-bold">Batch Leap Year Testing</h2>
         <p className="mb-6 text-gray-600">
           Need to check multiple years at once? Our batch tester lets you
           process up to 100 years simultaneously, perfect for data analysis or
@@ -90,7 +90,7 @@ const ToolsPage = async () => {
       </div>
 
       <div className="mb-16">
-        <h2 className="mb-6 font-bold text-2xl">Leap Year Facts</h2>
+        <h2 className="mb-6 text-2xl font-bold">Leap Year Facts</h2>
 
         <div className="rounded-lg border border-gray-800 p-6">
           <h3 className="mb-4 text-xl">Did you know?</h3>
@@ -129,7 +129,7 @@ const ToolsPage = async () => {
       </div>
 
       <div className="mb-16">
-        <h2 className="mb-6 font-bold text-2xl">Developer Code Snippets</h2>
+        <h2 className="mb-6 text-2xl font-bold">Developer Code Snippets</h2>
 
         <div className="space-y-6">
           <div>
