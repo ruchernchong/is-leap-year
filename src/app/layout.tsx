@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import type React from "react";
@@ -7,13 +7,19 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  weight: ["500", "700", "800"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -53,14 +59,6 @@ export const metadata: Metadata = {
     description:
       "High-performance leap year detection API for developers. Integrate our reliable leap year service into your applications for accurate date calculations.",
     siteName: BRAND_NAME,
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${BRAND_NAME} - Leap Year Detection API`,
-      },
-    ],
     locale: "en_SG",
   },
   twitter: {
@@ -68,7 +66,6 @@ export const metadata: Metadata = {
     title: `${BRAND_NAME} - The Ultimate Leap Year Detection API`,
     description:
       "High-performance leap year detection API for developers. Integrate our reliable leap year service into your applications for accurate date calculations.",
-    images: ["/opengraph-image.png"],
     creator: "@isleapyearapp",
     site: "@isleapyearapp",
   },
@@ -81,9 +78,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="ltr">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </head>
+      <body
+        className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+      >
         <Navbar />
-        <main className="container mx-auto px-4">{children}</main>
+        <main>{children}</main>
         <Footer />
         <Analytics />
       </body>

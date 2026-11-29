@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import type React from "react";
 import type { TechArticle, WithContext } from "schema-dts";
-import { CodeBlock } from "@/components/code-block";
+import { PageHeader } from "@/components/page-header";
 import { StructuredData } from "@/components/structured-data";
+import { Terminal } from "@/components/terminal";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
 
 export const metadata: Metadata = {
@@ -14,19 +16,181 @@ export const metadata: Metadata = {
       "Complete documentation for the IsLeapYear API. Learn how to integrate our high-performance leap year detection service into your applications.",
     url: "/docs",
     type: "website",
-    images: ["/opengraph-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: `API Documentation | ${BRAND_NAME}`,
     description:
       "Complete documentation for the IsLeapYear API. Learn how to integrate our high-performance leap year detection service into your applications.",
-    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/docs",
   },
 };
+
+interface Endpoint {
+  id: string;
+  method: "GET" | "POST";
+  path: string;
+  description: string;
+  params: [name: string, location: string, description: string][];
+  example: string[];
+}
+
+const ENDPOINTS: Endpoint[] = [
+  {
+    id: "check",
+    method: "GET",
+    path: "/api/check",
+    description:
+      "Checks the current year, so you never have to know what year it is.",
+    params: [["—", "—", "None. It already knows."]],
+    example: [
+      "$ curl https://isleapyear.app/api/check",
+      "",
+      '{ "status": 200, "data": {',
+      '  "isLeapYear": false, "daysInFebruary": 28,',
+      '  "nextLeapYear": 2028, "yearChecked": 2026',
+      "} }",
+    ],
+  },
+  {
+    id: "check-year",
+    method: "GET",
+    path: "/api/check/{year}",
+    description: "Checks any Gregorian year.",
+    params: [["year", "path", "Required. A year from 1582 to 9999."]],
+    example: [
+      "$ curl https://isleapyear.app/api/check/2024",
+      "",
+      '{ "status": 200, "data": {',
+      '  "isLeapYear": true, "daysInFebruary": 29,',
+      '  "nextLeapYear": 2028, "yearChecked": 2024',
+      "} }",
+    ],
+  },
+  {
+    id: "batch",
+    method: "POST",
+    path: "/api/check/batch",
+    description:
+      "Checks up to 100 years in one request, for when one regret is not enough.",
+    params: [
+      [
+        "years",
+        "body",
+        "Required. An array of up to 100 years from 1582 to 9999.",
+      ],
+    ],
+    example: [
+      "$ curl -X POST https://isleapyear.app/api/check/batch \\",
+      `  -H "Content-Type: application/json" -d '{"years":[1900,2000]}'`,
+      "",
+      '{ "status": 200, "data": { "count": 2, "results": [',
+      '  { "yearChecked": 1900, "isLeapYear": false, … },',
+      '  { "yearChecked": 2000, "isLeapYear": true, … }',
+      "] } }",
+    ],
+  },
+  {
+    id: "calendar",
+    method: "GET",
+    path: "/api/calendar/{type}/check/{year}",
+    description:
+      "The same question under another calendar. Hebrew and Chinese responses include their month counts.",
+    params: [
+      ["type", "path", "gregorian, julian, hebrew or chinese."],
+      ["year", "path", "Required. A year from 1 to 9999."],
+    ],
+    example: [
+      "$ curl https://isleapyear.app/api/calendar/julian/check/1900",
+      "",
+      '{ "status": 200, "data": {',
+      '  "type": "julian", "isLeapYear": true,',
+      '  "daysInFebruary": 29, "yearChecked": 1900',
+      "} }",
+    ],
+  },
+  {
+    id: "range",
+    method: "GET",
+    path: "/api/stats/range",
+    description:
+      "Counts the leap years between two years, and lists them when the range is under 100 years.",
+    params: [
+      ["start", "query", "Required. 1582 or later."],
+      ["end", "query", "Required. On or after start."],
+    ],
+    example: [
+      '$ curl "https://isleapyear.app/api/stats/range?start=2020&end=2030"',
+      "",
+      '{ "status": 200, "data": {',
+      '  "totalYears": 11, "leapYearCount": 3, "leapYearPercentage": 27.27,',
+      '  "leapYears": [2020, 2024, 2028]',
+      "} }",
+    ],
+  },
+  {
+    id: "distribution",
+    method: "GET",
+    path: "/api/stats/distribution",
+    description:
+      "Leap years grouped by decade. Defaults to 1900–2100; ranges are capped at 1,000 years.",
+    params: [
+      ["start", "query", "Optional. Defaults to 1900."],
+      ["end", "query", "Optional. Defaults to 2100."],
+    ],
+    example: [
+      '$ curl "https://isleapyear.app/api/stats/distribution"',
+      "",
+      '{ "status": 200, "data": {',
+      '  "startYear": 1900, "endYear": 2100, "distribution": [',
+      '    { "decade": "1900s", "leapYears": 2, … }, …',
+      "] } }",
+    ],
+  },
+];
+
+const Code = ({ children }: { children: React.ReactNode }) => (
+  <code className="text-ink font-mono text-[0.92em]">{children}</code>
+);
+
+const Table = ({ head, rows }: { head: string[]; rows: string[][] }) => (
+  <div className="border-line bg-raised overflow-x-auto rounded-lg border">
+    <table className="w-full border-collapse text-[15px]">
+      <thead>
+        <tr className="text-left">
+          {head.map((heading) => (
+            <th
+              key={heading}
+              className="text-muted px-4 py-3 text-xs font-semibold tracking-wider uppercase"
+            >
+              {heading}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.join("|")}>
+            {row.map((cell, index) => (
+              <td
+                // biome-ignore lint/suspicious/noArrayIndexKey: column position is the identity of a fixed cell
+                key={`${index}-${cell}`}
+                className={`border-line border-t px-4 py-3 align-top ${index === 0 ? "font-mono" : ""} ${index === 1 ? "text-muted" : ""}`}
+              >
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+const sectionClass =
+  "flex scroll-mt-6 flex-col gap-4 border-line border-t pt-10";
 
 const DocsPage = () => {
   const structuredData: WithContext<TechArticle> = {
@@ -46,412 +210,137 @@ const DocsPage = () => {
   return (
     <>
       <StructuredData data={structuredData} />
-      {/* API Documentation Content */}
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="mb-8 text-4xl font-bold">API Documentation</h1>
+      <PageHeader
+        eyebrow="API reference"
+        title="One question. Six endpoints."
+        lead={
+          <>
+            Every endpoint is a GET or POST against{" "}
+            <Code>https://{DOMAIN_NAME}/api</Code>. No keys, no SDK, no excuses.
+          </>
+        }
+      />
+      <div className="mx-auto flex max-w-6xl flex-wrap items-start gap-14 px-4 pb-20 sm:px-8">
+        <nav
+          aria-label="On this page"
+          className="flex flex-[1_1_220px] flex-col text-[15px] md:sticky md:top-6"
+        >
+          <p className="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+            On this page
+          </p>
+          <a href="#overview" className="py-2 font-semibold">
+            Overview
+          </a>
+          {ENDPOINTS.map((endpoint) => (
+            <a
+              key={endpoint.id}
+              href={`#${endpoint.id}`}
+              className="text-muted hover:text-ink py-2 font-mono text-[13px]"
+            >
+              {endpoint.method} {endpoint.path.replace("/api", "")}
+            </a>
+          ))}
+          <a href="#responses" className="text-muted hover:text-ink py-2">
+            Response format
+          </a>
+          <a href="#errors" className="text-muted hover:text-ink py-2">
+            Errors and limits
+          </a>
+        </nav>
 
-        <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 text-2xl font-bold">Overview</h2>
-          <p className="mb-4 text-gray-600">
-            The IsLeapYear API provides a simple and reliable way to determine
-            if a given year is a leap year. Our sophisticated algorithms take
-            into account all nuances of the Gregorian calendar system.
-          </p>
-          <p className="text-gray-600">
-            Base URL:{" "}
-            <code className="rounded bg-gray-100 px-2 py-1 text-red-500">
-              https://{DOMAIN_NAME}/api
-            </code>
-          </p>
-        </div>
-        <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 text-2xl font-bold">Authentication</h2>
-          <p className="mb-4 text-gray-600">
-            No authentication is required for public API endpoints.
-          </p>
-        </div>
-        <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 text-2xl font-bold">Endpoints</h2>
-          <div className="mb-8">
-            <h3 className="mb-2 text-xl font-bold">GET /check</h3>
-            <p className="mb-4 text-gray-600">
-              Returns information about the current year's leap year status.
+        <div className="flex min-w-0 flex-[999_1_640px] flex-col gap-14">
+          <section id="overview" className="flex scroll-mt-6 flex-col gap-4">
+            <h2 className="font-display text-2xl font-bold">Overview</h2>
+            <p className="text-muted max-w-[65ch] text-[17px] leading-relaxed">
+              Every response uses the same envelope: a <Code>status</Code>, your{" "}
+              <Code>data</Code>, and a <Code>meta.timestamp</Code>. No
+              authentication is required. Gregorian endpoints accept years from
+              1582, when the calendar was introduced, to 9999.
             </p>
-            <h4 className="mb-2 font-bold">Example Request</h4>
-            <CodeBlock
-              language="bash"
-              code={`curl -X GET "https://isleapyear.app/api/check"`}
-            />
-            <h4 className="mt-4 mb-2 font-bold">Example Response</h4>
-            <CodeBlock
-              language="json"
-              code={`{
-  "isLeapYear": false,
-  "daysInFebruary": 28,
-  "nextLeapYear": 2028,
-  "yearChecked": 2025,
-}`}
-            />
-          </div>
-          <div className="mb-8">
-            <h3 className="mb-2 text-xl font-bold">GET /check/{"{year}"}</h3>
-            <p className="mb-4 text-gray-600">
-              Returns information about a specific year's leap year status.
-            </p>
-            <h4 className="mb-2 font-bold">Parameters</h4>
-            <div className="mb-4 rounded bg-gray-200 p-4">
-              <div className="font-bold">Path Parameters</div>
-              <div className="mt-2 ml-4">
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">year</span>
-                  <span className="ml-4 text-gray-600">
-                    Required - The year to check (1582-9999)
-                  </span>
-                </div>
-              </div>
-            </div>
-            <h4 className="mb-2 font-bold">Example Request</h4>
-            <CodeBlock
-              language="bash"
-              code={`curl -X GET "https://isleapyear.app/api/check/2024"`}
-            />
-            <h4 className="mt-4 mb-2 font-bold">Example Response</h4>
-            <CodeBlock
-              language="json"
-              code={`{
-  "isLeapYear": true,
-  "daysInFebruary": 29,
-  "nextLeapYear": 2028,
-  "yearChecked": 2024,
-}`}
-            />
-          </div>
-          <div className="mb-8">
-            <h3 className="mb-2 text-xl font-bold">POST /check/batch</h3>
-            <p className="mb-4 text-gray-600">
-              Checks multiple years at once for more efficient processing.
-            </p>
-            <h4 className="mb-2 font-bold">Request Body</h4>
-            <div className="mb-4 rounded bg-gray-200 p-4">
-              <div className="mb-2">
-                <span className="font-mono text-red-500">years</span>
-                <span className="ml-4 text-gray-600">
-                  Required - Array of years to check (max 100 years per request)
+          </section>
+
+          {ENDPOINTS.map((endpoint) => (
+            <section
+              key={endpoint.id}
+              id={endpoint.id}
+              className={sectionClass}
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="bg-ink text-surface rounded-[6px] px-2 py-1.5 font-mono text-xs font-semibold tracking-wide">
+                  {endpoint.method}
                 </span>
+                <h3 className="font-mono text-xl font-medium break-all">
+                  {endpoint.path}
+                </h3>
               </div>
-            </div>
-            <h4 className="mb-2 font-bold">Example Request</h4>
-            <CodeBlock
-              language="bash"
-              code={`curl -X POST "https://isleapyear.app/api/check/batch" \\
-  -H "Content-Type: application/json" \\
-  -d '{"years": [2023, 2024, 2025, 2100]}'`}
+              <p className="text-muted max-w-[65ch] text-[17px] leading-relaxed">
+                {endpoint.description}
+              </p>
+              <Table
+                head={["Parameter", "In", "Description"]}
+                rows={endpoint.params}
+              />
+              <Terminal title="Example" status={endpoint.method}>
+                {endpoint.example.map((line, index) => (
+                  <div
+                    // biome-ignore lint/suspicious/noArrayIndexKey: fixed example lines that can repeat
+                    key={`${endpoint.id}-${index}`}
+                    className={index === 0 ? "text-term-muted" : undefined}
+                  >
+                    {line || " "}
+                  </div>
+                ))}
+              </Terminal>
+            </section>
+          ))}
+
+          <section id="responses" className={sectionClass}>
+            <h2 className="font-display text-2xl font-bold">Response format</h2>
+            <Table
+              head={["Field", "Type", "Description"]}
+              rows={[
+                ["isLeapYear", "boolean", "Whether the year is a leap year."],
+                ["daysInFebruary", "integer", "28 or 29."],
+                [
+                  "nextLeapYear",
+                  "integer",
+                  "The next leap year after the one checked.",
+                ],
+                [
+                  "yearChecked",
+                  "integer",
+                  "The year you asked about, echoed back for reassurance.",
+                ],
+              ]}
             />
-            <h4 className="mt-4 mb-2 font-bold">Example Response</h4>
-            <CodeBlock
-              language="json"
-              code={`{
-  "results": [
-    {
-      "yearChecked": 2023,
-      "isLeapYear": false,
-      "daysInFebruary": 28,
-      "nextLeapYear": 2024
-    },
-    {
-      "yearChecked": 2024,
-      "isLeapYear": true,
-      "daysInFebruary": 29,
-      "nextLeapYear": 2028
-    },
-    {
-      "yearChecked": 2025,
-      "isLeapYear": false,
-      "daysInFebruary": 28,
-      "nextLeapYear": 2028
-    },
-    {
-      "yearChecked": 2100,
-      "isLeapYear": false,
-      "daysInFebruary": 28,
-      "nextLeapYear": 2104
-    }
-  ],
-  "count": 4,
-}`}
-            />
-          </div>
-          <div className="mb-8">
-            <h3 className="mb-2 text-xl font-bold">GET /stats/range</h3>
-            <p className="mb-4 text-gray-600">
-              Returns statistics about leap years within a specified date range.
+          </section>
+
+          <section id="errors" className={sectionClass}>
+            <h2 className="font-display text-2xl font-bold">
+              Errors and limits
+            </h2>
+            <p className="text-muted max-w-[65ch] text-[17px] leading-relaxed">
+              Errors return the same envelope with an <Code>error.code</Code>{" "}
+              and a plain-language <Code>error.message</Code>. The default limit
+              is 100 requests per day, with bursts of up to 5 per second.
             </p>
-            <h4 className="mb-2 font-bold">Query Parameters</h4>
-            <div className="mb-4 rounded bg-gray-200 p-4">
-              <div className="ml-4">
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">start</span>
-                  <span className="ml-4 text-gray-600">
-                    Required - Start year for the range (min: 1582)
-                  </span>
-                </div>
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">end</span>
-                  <span className="ml-4 text-gray-600">
-                    Required - End year for the range (max: 9999)
-                  </span>
-                </div>
-              </div>
-            </div>
-            <h4 className="mb-2 font-bold">Example Request</h4>
-            <CodeBlock
-              language="bash"
-              code={`curl -X GET "https://isleapyear.app/api/stats/range?start=2000&end=2050"`}
+            <Table
+              head={["Status", "Meaning", "Usually because"]}
+              rows={[
+                [
+                  "400",
+                  "Bad request",
+                  "The year is outside 1582–9999, or the batch has more than 100 years.",
+                ],
+                [
+                  "429",
+                  "Too many requests",
+                  "You asked more often than February changes.",
+                ],
+                ["500", "Server error", "Our quantum computer is overheating."],
+              ]}
             />
-            <h4 className="mt-4 mb-2 font-bold">Example Response</h4>
-            <CodeBlock
-              language="json"
-              code={`{
-  "startYear": 2000,
-  "endYear": 2050,
-  "totalYears": 51,
-  "leapYearCount": 13,
-  "leapYearPercentage": 25.49,
-  "leapYears": [2000, 2004, 2008, 2012, 2016, 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048],
-}`}
-            />
-          </div>
-          <div className="mb-8">
-            <h3 className="mb-2 text-xl font-bold">GET /stats/distribution</h3>
-            <p className="mb-4 text-gray-600">
-              Returns detailed statistics about leap years by decade within a
-              specified date range.
-            </p>
-            <h4 className="mb-2 font-bold">Query Parameters</h4>
-            <div className="mb-4 rounded bg-gray-200 p-4">
-              <div className="ml-4">
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">start</span>
-                  <span className="ml-4 text-gray-600">
-                    Optional - Start year for the range (min: 1582, default:
-                    1900)
-                  </span>
-                </div>
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">end</span>
-                  <span className="ml-4 text-gray-600">
-                    Optional - End year for the range (max: 9999, default: 2100)
-                  </span>
-                </div>
-              </div>
-            </div>
-            <h4 className="mb-2 font-bold">Example Request</h4>
-            <CodeBlock
-              language="bash"
-              code={`curl -X GET "https://isleapyear.app/api/stats/distribution?start=2000&end=2050"`}
-            />
-            <h4 className="mt-4 mb-2 font-bold">Example Response</h4>
-            <CodeBlock
-              language="json"
-              code={`{
-  "startYear": 2000,
-  "endYear": 2050,
-  "totalYears": 51,
-  "totalLeapYears": 13,
-  "overallLeapYearPercentage": 25.49,
-  "distribution": [
-    {
-      "decade": "2000s",
-      "totalYears": 10,
-      "leapYears": 3,
-      "leapYearPercentage": 30.0,
-      "leapYearsList": [2000, 2004, 2008]
-    },
-    {
-      "decade": "2010s",
-      "totalYears": 10,
-      "leapYears": 2,
-      "leapYearPercentage": 20.0,
-      "leapYearsList": [2012, 2016]
-    },
-    {
-      "decade": "2020s",
-      "totalYears": 10,
-      "leapYears": 3,
-      "leapYearPercentage": 30.0,
-      "leapYearsList": [2020, 2024, 2028]
-    },
-    {
-      "decade": "2030s",
-      "totalYears": 10,
-      "leapYears": 2,
-      "leapYearPercentage": 20.0,
-      "leapYearsList": [2032, 2036]
-    },
-    {
-      "decade": "2040s",
-      "totalYears": 10,
-      "leapYears": 3,
-      "leapYearPercentage": 30.0,
-      "leapYearsList": [2040, 2044, 2048]
-    },
-    {
-      "decade": "2050s",
-      "totalYears": 1,
-      "leapYears": 0,
-      "leapYearPercentage": 0.0,
-      "leapYearsList": []
-    }
-  ],
-}`}
-            />
-          </div>
-
-          <div className="mb-8">
-            <h3 className="mb-2 text-xl font-bold">
-              GET /calendar/{"{type}"}/check/{"{year}"}
-            </h3>
-            <p className="mb-4 text-gray-600">
-              Returns information about a specific year's leap year status in
-              different calendar systems.
-            </p>
-
-            <h4 className="mb-2 font-bold">Parameters</h4>
-            <div className="mb-4 rounded bg-gray-200 p-4">
-              <div className="font-bold">Path Parameters</div>
-              <div className="mt-2 ml-4">
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">type</span>
-                  <span className="ml-4 text-gray-600">
-                    Required - Calendar type (gregorian, julian, hebrew,
-                    chinese)
-                  </span>
-                </div>
-                <div className="mb-2">
-                  <span className="font-mono text-red-500">year</span>
-                  <span className="ml-4 text-gray-600">
-                    Required - The year to check
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <h4 className="mb-2 font-bold">Example Request</h4>
-            <CodeBlock
-              language="bash"
-              code={`curl -X GET "https://isleapyear.app/api/calendar/julian/check/2024"`}
-            />
-          </div>
-        </div>
-
-        <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 text-2xl font-bold">Response Format</h2>
-
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-gray-800">
-                <th className="px-4 py-2 font-bold">Field</th>
-                <th className="px-4 py-2 font-bold">Type</th>
-                <th className="px-4 py-2 font-bold">Description</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-600">
-              <tr className="border-b border-gray-800">
-                <td className="px-4 py-2 font-mono">isLeapYear</td>
-                <td className="px-4 py-2">Boolean</td>
-                <td className="px-4 py-2">
-                  Whether the specified year is a leap year
-                </td>
-              </tr>
-              <tr className="border-b border-gray-800">
-                <td className="px-4 py-2 font-mono">daysInFebruary</td>
-                <td className="px-4 py-2">Integer</td>
-                <td className="px-4 py-2">
-                  Number of days in February for the specified year
-                </td>
-              </tr>
-              <tr className="border-b border-gray-800">
-                <td className="px-4 py-2 font-mono">nextLeapYear</td>
-                <td className="px-4 py-2">Integer</td>
-                <td className="px-4 py-2">
-                  The next leap year after the specified year
-                </td>
-              </tr>
-              <tr className="border-b border-gray-800">
-                <td className="px-4 py-2 font-mono">yearChecked</td>
-                <td className="px-4 py-2">Integer</td>
-                <td className="px-4 py-2">The year that was checked</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mb-12 rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 text-2xl font-bold">Rate Limits</h2>
-
-          <p className="mb-4 text-gray-600">
-            To ensure service stability, the API has a default rate limit of 100
-            requests per day with a burst limit of 5 requests per second.
-          </p>
-        </div>
-
-        <div className="rounded-lg border border-gray-800 p-6">
-          <h2 className="mb-4 text-2xl font-bold">Error Codes</h2>
-
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-gray-800">
-                <th className="px-4 py-2 font-bold">Status Code</th>
-                <th className="px-4 py-2 font-bold">Error</th>
-                <th className="px-4 py-2 font-bold">Description</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-600">
-              <tr className="border-b border-gray-800">
-                <td className="px-4 py-2">400</td>
-                <td className="px-4 py-2">Bad Request</td>
-                <td className="px-4 py-2">Invalid request parameters</td>
-              </tr>
-
-              <tr className="border-b border-gray-800">
-                <td className="px-4 py-2">429</td>
-                <td className="px-4 py-2">Too Many Requests</td>
-                <td className="px-4 py-2">Rate limit exceeded</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-2">500</td>
-                <td className="px-4 py-2">Internal Server Error</td>
-                <td className="px-4 py-2">
-                  Our quantum computer is overheating
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        {/* Libraries Section */}
-        <div className="mt-12">
-          <h2 className="mb-6 text-2xl font-bold">Client Libraries</h2>
-
-          <div className="rounded-lg border border-gray-800 p-6">
-            <h3 className="mb-4 text-xl font-bold">JavaScript</h3>
-            <CodeBlock
-              language="javascript"
-              title="Usage"
-              code={`import { IsLeapYearClient } from 'is-leap-year-client'; 
-
-// Initialize the client
-const client = new IsLeapYearClient();
-
-// Check current year
-const result = await client.check();
-console.log(result.isLeapYear);
-
-// Check specific year
-const result2024 = await client.check(2024);
-console.log(result2024.isLeapYear); // true`}
-            />
-          </div>
+          </section>
         </div>
       </div>
     </>

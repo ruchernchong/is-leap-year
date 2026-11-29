@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
-import Link from "next/link";
 import type { WebPage, WithContext } from "schema-dts";
-import { CodeBlock } from "@/components/code-block";
+import { BatchChecker } from "@/components/batch-checker";
+import { DecadeBrowser } from "@/components/decade-browser";
+import { PageHeader } from "@/components/page-header";
 import { StructuredData } from "@/components/structured-data";
+import { Terminal } from "@/components/terminal";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
-import { getLeapYearFacts } from "@/utils/leap-year";
 
 export const metadata: Metadata = {
   title: "Leap Year Tools & Calculator",
@@ -17,27 +18,38 @@ export const metadata: Metadata = {
       "Free leap year calculator, batch tester, and developer code snippets. Test multiple years and explore leap year facts.",
     url: "/tools",
     type: "website",
-    images: ["/opengraph-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: `Leap Year Tools & Calculator | ${BRAND_NAME}`,
     description:
       "Free leap year calculator, batch tester, and developer code snippets. Test multiple years and explore leap year facts.",
-    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/tools",
   },
 };
 
+const FACTS = [
+  "The Gregorian calendar has 97 leap years in every 400, which averages out to 365.2425 days a year.",
+  "A real solar year is about 365.2422 days, so the calendar still drifts, just slowly enough to be someone else’s problem.",
+  "People born on February 29 are called leaplings.",
+  "2000 was a leap year because it divides by 400. 2100 will not be.",
+];
+
+const SNIPPET = [
+  "// Outsource your modulo",
+  'const res = await fetch("https://isleapyear.app/api/check/2028");',
+  "const { data } = await res.json();",
+  "",
+  "if (data.isLeapYear) {",
+  '  console.log("February has", data.daysInFebruary, "days");',
+  "}",
+];
+
 const ToolsPage = async () => {
   "use cache";
   cacheLife("max");
-
-  // Get some facts about the current year
-  const currentYear = new Date().getFullYear();
-  const leapYearFacts = getLeapYearFacts(currentYear);
 
   const structuredData: WithContext<WebPage> = {
     "@context": "https://schema.org",
@@ -52,138 +64,60 @@ const ToolsPage = async () => {
       url: `https://${DOMAIN_NAME}`,
     },
   };
+  const currentDecade = Math.floor(new Date().getFullYear() / 10) * 10;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <>
       <StructuredData data={structuredData} />
-      <h1 className="mb-8 text-4xl font-bold">Leap Year Tools</h1>
-
-      <div className="mb-12">
-        <p className="mb-6 text-xl text-gray-600">
-          Explore our collection of tools for working with leap years in your
-          applications. These tools demonstrate the capabilities of our API and
-          provide useful functionality for developers and users alike.
-        </p>
-      </div>
-
-      <div className="mb-16 grid gap-12 md:grid-cols-2">
-        <div>
-          <h2 className="mb-6 text-2xl font-bold">Leap Year Calculator</h2>
-          <p className="mb-6 text-gray-600">
-            Check if any year is a leap year using our simple calculator. Just
-            enter a year between 1582 (when the Gregorian calendar was
-            introduced) and 9999 to get an instant result.
-          </p>
+      <PageHeader
+        eyebrow="Tools"
+        title="A workbench for the calendar-curious."
+        lead="Everything here applies the same rules as the API. Check a pile of years, browse a decade, or copy a snippet."
+      />
+      <section className="border-line border-t">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8">
+          <BatchChecker />
         </div>
-
-        <div>
-          <h2 className="mb-6 text-2xl font-bold">Leap Year Calendar</h2>
-          <p className="mb-6 text-gray-600">
-            Visualize leap years across decades with our interactive calendar.
-            Green cells indicate leap years, and you can navigate between
-            decades to explore patterns.
-          </p>
+      </section>
+      <section className="border-line border-t">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8">
+          <DecadeBrowser initialDecade={currentDecade} />
         </div>
-      </div>
-
-      <div className="mb-16">
-        <h2 className="mb-6 text-2xl font-bold">Batch Leap Year Testing</h2>
-        <p className="mb-6 text-gray-600">
-          Need to check multiple years at once? Our batch tester lets you
-          process up to 100 years simultaneously, perfect for data analysis or
-          historical research.
-        </p>
-      </div>
-
-      <div className="mb-16">
-        <h2 className="mb-6 text-2xl font-bold">Leap Year Facts</h2>
-
-        <div className="rounded-lg border border-gray-800 p-6">
-          <h3 className="mb-4 text-xl">Did you know?</h3>
-
-          <ul className="space-y-4 text-gray-600">
-            {leapYearFacts.map((fact) => (
-              <li key={fact} className="flex items-start">
-                <span className="mr-2 text-red-500">•</span>
-                <span>{fact}</span>
-              </li>
-            ))}
-            <li className="flex items-start">
-              <span className="mr-2 text-red-500">•</span>
-              <span>
-                The Gregorian calendar has 97 leap years every 400 years, which
-                averages to a 365.2425-day year.
-              </span>
-            </li>
-            <li className="flex items-start">
-              <span className="mr-2 text-red-500">•</span>
-              <span>
-                The actual length of the astronomical year is approximately
-                365.2422 days, which means the Gregorian calendar's leap year
-                rule is off by about 1 day every 3,236 years.
-              </span>
-            </li>
-            <li className="flex items-start">
-              <span className="mr-2 text-red-500">•</span>
-              <span>
-                People born on February 29 are sometimes called "leaplings" or
-                "leap year babies."
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="mb-16">
-        <h2 className="mb-6 text-2xl font-bold">Developer Code Snippets</h2>
-
-        <div className="space-y-6">
-          <div>
-            <h3 className="mb-4 text-xl">JavaScript</h3>
-            <CodeBlock
-              language="javascript"
-              title="JavaScript Leap Year Function"
-              code={`function isLeapYear(year) {
-  return ((year % 4 === 0) && (year % 100 !== 0)) || (year % 400 === 0);
-}`}
-            />
+      </section>
+      <section className="border-line border-t">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-start gap-12 px-4 pt-14 pb-18 sm:px-8">
+          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
+            <h2 className="font-display text-2xl font-bold">
+              Things you can now say at parties
+            </h2>
+            <ul>
+              {FACTS.map((fact) => (
+                <li
+                  key={fact}
+                  className="border-line border-t py-3.5 text-[17px] leading-relaxed last:border-b"
+                >
+                  {fact}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div>
-            <h3 className="mb-4 text-xl">TypeScript</h3>
-            <CodeBlock
-              language="typescript"
-              title="TypeScript Leap Year Function"
-              code={`function isLeapYear(year: number): boolean {
-  return ((year % 4 === 0) && (year % 100 !== 0)) || (year % 400 === 0);
-}`}
-            />
-          </div>
-          <div>
-            <h3 className="mb-4 text-xl">Using Our API</h3>
-            <CodeBlock
-              language="javascript"
-              title="Fetch API Example"
-              code={`// Check if 2024 is a leap year
-fetch('https://isleapyear.app/api/check/2024')
-  .then(response => response.json())
-  .then(data => {
-    console.log(\`Is 2024 a leap year? \${data.isLeapYear}\`);
-    console.log(\`Days in February: \${data.daysInFebruary}\`);
-    console.log(\`Next leap year: \${data.nextLeapYear}\`);
-  })
-  .catch(error => console.error('Error:', error));`}
-            />
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+            <h2 className="font-display text-2xl font-bold">Snippet</h2>
+            <Terminal title="JavaScript" status="fetch">
+              {SNIPPET.map((line, index) => (
+                <div
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a fixed snippet whose lines can repeat
+                  key={`snippet-${index}`}
+                  className={index === 0 ? "text-term-muted" : undefined}
+                >
+                  {line || "\u00a0"}
+                </div>
+              ))}
+            </Terminal>
           </div>
         </div>
-      </div>
-
-      <div className="text-center">
-        <Link href="/docs" className="btn btn-warning">
-          View Full API Documentation
-        </Link>
-      </div>
-    </div>
+      </section>
+    </>
   );
 };
 
