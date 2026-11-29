@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type React from "react";
 import type { TechArticle, WithContext } from "schema-dts";
+import { DocsNav } from "@/components/docs-nav";
 import { PageHeader } from "@/components/page-header";
 import { StructuredData } from "@/components/structured-data";
 import { Terminal } from "@/components/terminal";
@@ -221,38 +222,18 @@ const DocsPage = () => {
         }
       />
       <div className="mx-auto flex max-w-6xl flex-wrap items-start gap-14 px-4 pb-20 sm:px-8">
-        <nav
-          aria-label="On this page"
-          className="flex flex-[1_1_220px] flex-col text-[15px] md:sticky md:top-6"
-        >
-          <p className="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
-            On this page
-          </p>
-          <a href="#overview" className="py-2 font-semibold">
-            Overview
-          </a>
-          {ENDPOINTS.map((endpoint) => (
-            <a
-              key={endpoint.id}
-              href={`#${endpoint.id}`}
-              className="text-muted hover:text-ink py-2 font-mono text-[13px] motion-safe:transition-colors"
-            >
-              {endpoint.method} {endpoint.path.replace("/api", "")}
-            </a>
-          ))}
-          <a
-            href="#responses"
-            className="text-muted hover:text-ink py-2 motion-safe:transition-colors"
-          >
-            Response format
-          </a>
-          <a
-            href="#errors"
-            className="text-muted hover:text-ink py-2 motion-safe:transition-colors"
-          >
-            Errors and limits
-          </a>
-        </nav>
+        <DocsNav
+          links={[
+            { id: "overview", label: "Overview" },
+            ...ENDPOINTS.map((endpoint) => ({
+              id: endpoint.id,
+              label: `${endpoint.method} ${endpoint.path.replace("/api", "")}`,
+              mono: true,
+            })),
+            { id: "responses", label: "Response format" },
+            { id: "errors", label: "Errors and limits" },
+          ]}
+        />
 
         <div className="flex min-w-0 flex-[999_1_640px] flex-col gap-14">
           <section id="overview" className="flex scroll-mt-6 flex-col gap-4">
