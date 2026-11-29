@@ -103,7 +103,11 @@ const ToolsPage = async () => {
           </div>
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
             <h2 className="font-display text-2xl font-bold">Snippet</h2>
-            <Terminal title="JavaScript" status="fetch">
+            <Terminal
+              title="JavaScript"
+              status="fetch"
+              copy={SNIPPET.join("\n")}
+            >
               {SNIPPET.map((line, index) => (
                 <div
                   // biome-ignore lint/suspicious/noArrayIndexKey: a fixed snippet whose lines can repeat

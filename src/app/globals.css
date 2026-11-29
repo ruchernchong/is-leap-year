@@ -6,6 +6,9 @@
   --raised: #ffffff;
   --cell: #f2f2ef;
   --ink: #15151a;
+  --ink-hover: #2c2c33;
+  --ink-pressed: #3d3d45;
+  --raised-hover: #efefeb;
   --muted: #5f5f68;
   --line: #e3e3de;
   --line-strong: #8a8a84;
@@ -14,10 +17,12 @@
   --accent-text: #b8361a;
   --wrong: #b42318;
   --wrong-bg: #fff3f0;
+  --success: #1a7f37;
   --term: #15151a;
   --term-ink: #ededea;
   --term-muted: #9a9aa4;
   --term-line: #2a2a31;
+  --term-raised: #24242b;
   --term-accent: #ff8a6b;
   --shadow-card:
     0 1px 2px rgba(21, 21, 26, 0.05), 0 16px 40px rgba(21, 21, 26, 0.08);
@@ -30,6 +35,9 @@
     --raised: #1d1d22;
     --cell: #27272e;
     --ink: #ededea;
+    --ink-hover: #d6d6d2;
+    --ink-pressed: #c2c2bd;
+    --raised-hover: #26262c;
     --muted: #a3a3ad;
     --line: #2f2f37;
     --line-strong: #74747f;
@@ -38,10 +46,12 @@
     --accent-text: #ff9c84;
     --wrong: #ff8a7a;
     --wrong-bg: #2a1a18;
+    --success: #4ac26b;
     --term: #08080a;
     --term-ink: #ededea;
     --term-muted: #8c8c96;
     --term-line: #24242a;
+    --term-raised: #19191d;
     --term-accent: #ff9c84;
     --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.02);
     color-scheme: dark;
@@ -53,6 +63,9 @@
   --color-raised: var(--raised);
   --color-cell: var(--cell);
   --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-pressed: var(--ink-pressed);
+  --color-raised-hover: var(--raised-hover);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -61,10 +74,12 @@
   --color-accent-text: var(--accent-text);
   --color-wrong: var(--wrong);
   --color-wrong-bg: var(--wrong-bg);
+  --color-success: var(--success);
   --color-term: var(--term);
   --color-term-ink: var(--term-ink);
   --color-term-muted: var(--term-muted);
   --color-term-line: var(--term-line);
+  --color-term-raised: var(--term-raised);
   --color-term-accent: var(--term-accent);
   --shadow-card: var(--shadow-card);
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -75,6 +90,79 @@
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 24px;
+}
+
+/* Motion. Each animation plays on mount, so components re-key an element to replay it. */
+@theme {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-pop: pop 240ms var(--ease-out-strong);
+  --animate-rise: rise 220ms var(--ease-out-strong);
+  --animate-strike: strike 260ms var(--ease-out-strong);
+  --animate-fade: fade 200ms var(--ease-out-strong);
+  --animate-tick: tick 180ms var(--ease-out-strong);
+  --animate-from-left: from-left 200ms var(--ease-out-strong);
+  --animate-from-right: from-right 200ms var(--ease-out-strong);
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6%);
+    }
+  }
+  @keyframes strike {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes tick {
+    from {
+      opacity: 0;
+      transform: translateY(-40%);
+    }
+  }
+  @keyframes from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+  }
+  @keyframes from-right {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+  }
+}
+
+/* Smooth only for in-page anchors; data-scroll-behavior on <html> keeps route changes instant */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Marks the heading a docs anchor landed on, then fades out. A colour change, so it stays under reduced motion. */
+:target :is(h2, h3) {
+  border-radius: 4px;
+  animation: target-flash 1.2s ease;
+}
+
+@keyframes target-flash {
+  from {
+    background-color: var(--raised-hover);
+    box-shadow: 0 0 0 6px var(--raised-hover);
+  }
 }
 
 body {

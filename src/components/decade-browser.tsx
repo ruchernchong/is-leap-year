@@ -16,12 +16,18 @@ const label = (year: number) => {
 
 export const DecadeBrowser = ({ initialDecade }: { initialDecade: number }) => {
   const [start, setStart] = useState(initialDecade);
+  // Which way the last page went, so the new decade slides in from that side
+  const [direction, setDirection] = useState<"earlier" | "later">();
+  const page = (next: number, to: "earlier" | "later") => {
+    setDirection(to);
+    setStart(next);
+  };
   const years = Array.from({ length: 10 }, (_, index) => start + index);
   const leapCount = years.filter(
     (year) => year >= 1582 && isGregorianLeapYear(year),
   ).length;
   const button =
-    "inline-flex min-h-11 cursor-pointer items-center rounded-md border border-line-strong px-6 font-semibold text-[15px] disabled:cursor-not-allowed disabled:opacity-40";
+    "inline-flex min-h-11 cursor-pointer items-center rounded-md border border-line-strong px-6 font-semibold text-[15px] enabled:hover:border-ink enabled:hover:bg-raised-hover disabled:cursor-not-allowed disabled:opacity-40 motion-safe:transition-colors";
 
   return (
     <div className="flex flex-col gap-6">
@@ -37,7 +43,7 @@ export const DecadeBrowser = ({ initialDecade }: { initialDecade: number }) => {
             type="button"
             className={button}
             disabled={start <= FIRST_DECADE}
-            onClick={() => setStart(Math.max(FIRST_DECADE, start - 10))}
+            onClick={() => page(Math.max(FIRST_DECADE, start - 10), "earlier")}
           >
             ← Earlier
           </button>
@@ -45,13 +51,16 @@ export const DecadeBrowser = ({ initialDecade }: { initialDecade: number }) => {
             type="button"
             className={button}
             disabled={start >= LAST_DECADE}
-            onClick={() => setStart(Math.min(LAST_DECADE, start + 10))}
+            onClick={() => page(Math.min(LAST_DECADE, start + 10), "later")}
           >
             Later →
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2.5">
+      <div
+        key={start}
+        className={`grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2.5 ${direction ? `motion-reduce:animate-fade ${direction === "earlier" ? "motion-safe:animate-from-left" : "motion-safe:animate-from-right"}` : ""}`}
+      >
         {years.map((year) => {
           const leap = year >= 1582 && isGregorianLeapYear(year);
           return (

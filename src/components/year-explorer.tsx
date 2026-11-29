@@ -58,6 +58,27 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
   const valid = /^\d{4}$/.test(input) && parsed >= 1582 && parsed <= 9999;
   const year = valid ? parsed : initialYear;
   const leap = isGregorianLeapYear(year);
+  const answer = valid ? String(leap) : "invalid";
+  // Motion never plays on first paint. Each flag turns on in the same render that
+  // first re-keys its element, because adding an animation class to an element
+  // already on screen would start the animation without anything having changed.
+  const initialLeap = isGregorianLeapYear(initialYear);
+  const [moved, setMoved] = useState({
+    answer: false,
+    leap: false,
+    year: false,
+  });
+  if (
+    (!moved.answer && answer !== String(initialLeap)) ||
+    (!moved.leap && leap !== initialLeap) ||
+    (!moved.year && year !== initialYear)
+  ) {
+    setMoved({
+      answer: moved.answer || answer !== String(initialLeap),
+      leap: moved.leap || leap !== initialLeap,
+      year: moved.year || year !== initialYear,
+    });
+  }
   const [next, setNext] = useState<ReturnType<typeof nextLeapDay>>();
   // Today's date belongs to the visitor, so the countdown is computed after hydration
   useEffect(() => setNext(nextLeapDay()), []);
@@ -75,9 +96,15 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
               Is {valid ? year : "that"} a leap year?
             </p>
             <h1 className="font-display text-[clamp(120px,22vw,280px)] leading-[0.82] font-extrabold tracking-[-0.06em]">
-              {valid ? (leap ? "Yes." : "No.") : "…"}
+              <span
+                key={answer}
+                className={`inline-block ${moved.answer ? "motion-safe:animate-rise motion-reduce:animate-fade" : ""}`}
+              >
+                {valid ? (leap ? "Yes." : "No.") : "…"}
+              </span>
             </h1>
-            <p className="mt-4 max-w-[500px] text-[22px] leading-normal">
+            {/* Reserves the longest explanation's lines so switching years doesn't shift the page */}
+            <p className="mt-4 min-h-[3lh] max-w-[500px] text-[22px] leading-normal sm:min-h-[2lh]">
               {valid
                 ? explain(year)
                 : "Enter a four-digit year from 1582 to 9999."}
@@ -120,7 +147,7 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
                   type="button"
                   aria-pressed={preset === input}
                   onClick={() => setInput(preset)}
-                  className="border-line-strong aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface min-h-11 cursor-pointer rounded-full border px-4 text-sm font-semibold"
+                  className="border-line-strong not-aria-pressed:hover:border-ink not-aria-pressed:hover:bg-raised-hover aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface min-h-11 cursor-pointer rounded-full border px-4 text-sm font-semibold motion-safe:transition-colors"
                 >
                   {preset}
                 </button>
@@ -129,7 +156,7 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
           </div>
         </div>
         <div className="min-w-0 flex-[0_1_440px]">
-          <FebruaryCard year={year} />
+          <FebruaryCard year={year} animate={moved.leap} />
         </div>
       </section>
 
@@ -147,18 +174,28 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
               have to. {counter} questions answered so far.
             </p>
             <CompareTable />
-            <Link href="/docs" className="text-accent-text font-semibold">
+            <Link
+              href="/docs"
+              className="text-accent-text font-semibold underline-offset-4 hover:underline"
+            >
               Read the API docs →
             </Link>
           </div>
           <div className="min-w-0 flex-[1_1_440px]">
-            <Terminal title={`GET /api/check/${year}`} status="live">
+            <Terminal
+              title={`GET /api/check/${year}`}
+              status="live"
+              copy={`curl https://isleapyear.app/api/check/${year}`}
+            >
               <span className="text-term-muted">$</span> curl
               isleapyear.app/api/check/{year}
-              {"\n\n{\n"}
-              {'  "status": 200,\n  "data": {\n    "isLeapYear": '}
-              <span className="text-term-accent">{String(leap)}</span>
-              {`,\n    "daysInFebruary": ${leap ? 29 : 28},\n    "yearChecked": ${year}\n  }\n}`}
+              {/* A new year re-keys the response, so it fades in like a fresh reply */}
+              <span key={year} className={moved.year ? "animate-fade" : ""}>
+                {"\n\n{\n"}
+                {'  "status": 200,\n  "data": {\n    "isLeapYear": '}
+                <span className="text-term-accent">{String(leap)}</span>
+                {`,\n    "daysInFebruary": ${leap ? 29 : 28},\n    "yearChecked": ${year}\n  }\n}`}
+              </span>
             </Terminal>
           </div>
         </div>

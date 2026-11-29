@@ -78,7 +78,7 @@ export const ContactForm = () => {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="bg-ink text-surface inline-flex min-h-11 cursor-pointer items-center rounded-md px-6 text-[15px] font-semibold"
+          className="bg-ink text-surface hover:bg-ink-hover active:bg-ink-pressed inline-flex min-h-11 cursor-pointer items-center rounded-md px-6 text-[15px] font-semibold motion-safe:transition-colors"
         >
           Continue on GitHub
         </button>

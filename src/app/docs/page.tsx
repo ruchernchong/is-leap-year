@@ -235,15 +235,21 @@ const DocsPage = () => {
             <a
               key={endpoint.id}
               href={`#${endpoint.id}`}
-              className="text-muted hover:text-ink py-2 font-mono text-[13px]"
+              className="text-muted hover:text-ink py-2 font-mono text-[13px] motion-safe:transition-colors"
             >
               {endpoint.method} {endpoint.path.replace("/api", "")}
             </a>
           ))}
-          <a href="#responses" className="text-muted hover:text-ink py-2">
+          <a
+            href="#responses"
+            className="text-muted hover:text-ink py-2 motion-safe:transition-colors"
+          >
             Response format
           </a>
-          <a href="#errors" className="text-muted hover:text-ink py-2">
+          <a
+            href="#errors"
+            className="text-muted hover:text-ink py-2 motion-safe:transition-colors"
+          >
             Errors and limits
           </a>
         </nav>
@@ -280,7 +286,14 @@ const DocsPage = () => {
                 head={["Parameter", "In", "Description"]}
                 rows={endpoint.params}
               />
-              <Terminal title="Example" status={endpoint.method}>
+              <Terminal
+                title="Example"
+                status={endpoint.method}
+                copy={endpoint.example
+                  .slice(0, endpoint.example.indexOf(""))
+                  .join("\n")
+                  .replace(/^\$ /, "")}
+              >
                 {endpoint.example.map((line, index) => (
                   <div
                     // biome-ignore lint/suspicious/noArrayIndexKey: fixed example lines that can repeat

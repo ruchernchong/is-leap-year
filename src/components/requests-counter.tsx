@@ -31,7 +31,17 @@ const LiveRequestsCounter = ({ totalRequests }: RequestCounterProps) => {
         aria-hidden="true"
         className="bg-ink size-2 animate-pulse rounded-full motion-reduce:animate-none"
       />
-      {requests.toLocaleString("en-US")}
+      {/* Re-keyed per update so each new count ticks in; the server's first value doesn't animate */}
+      <span
+        key={requests}
+        className={
+          requests === totalRequests
+            ? undefined
+            : "motion-safe:animate-tick motion-reduce:animate-fade inline-block"
+        }
+      >
+        {requests.toLocaleString("en-US")}
+      </span>
     </span>
   );
 };

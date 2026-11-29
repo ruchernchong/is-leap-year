@@ -11,7 +11,13 @@ const WEEKDAYS = [
 ];
 
 /** February of any year as a Monday-first grid; the 29th is coral when it exists. */
-export const FebruaryCard = ({ year }: { year: number }) => {
+interface FebruaryCardProps {
+  year: number;
+  /** Animate the 29th when it appears or disappears; off for the first render. */
+  animate?: boolean;
+}
+
+export const FebruaryCard = ({ year, animate = false }: FebruaryCardProps) => {
   const leap = isGregorianLeapYear(year);
   const offset = (new Date(Date.UTC(year, 1, 1)).getUTCDay() + 6) % 7;
   const days = Array.from({ length: 29 }, (_, index) => index + 1);
@@ -42,16 +48,17 @@ export const FebruaryCard = ({ year }: { year: number }) => {
           const start = day === 1 ? { gridColumnStart: offset + 1 } : undefined;
           if (day === 29) {
             return leap ? (
+              // Distinct keys remount the cell when the 29th flips, which replays its animation
               <span
-                key={day}
-                className={`${cell} bg-accent text-accent-ink text-lg font-extrabold`}
+                key="29-leap"
+                className={`${cell} bg-accent text-accent-ink text-lg font-extrabold ${animate ? "motion-safe:animate-pop motion-reduce:animate-fade" : ""}`}
               >
                 29<span className="sr-only">: February 29 exists</span>
               </span>
             ) : (
               <span
-                key={day}
-                className={`${cell} border-muted text-muted border border-dashed line-through`}
+                key="29-common"
+                className={`${cell} border-muted text-muted after:bg-muted relative border border-dashed after:absolute after:inset-x-[30%] after:top-1/2 after:h-px after:origin-left ${animate ? "motion-safe:after:animate-strike motion-reduce:after:animate-fade" : ""}`}
               >
                 29<span className="sr-only">: no February 29 this year</span>
               </span>

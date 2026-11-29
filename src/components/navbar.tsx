@@ -38,7 +38,7 @@ export const Navbar = () => {
             className={
               current
                 ? "text-ink text-[15px] font-semibold"
-                : "text-muted hover:text-ink text-[15px]"
+                : "text-muted hover:text-ink text-[15px] motion-safe:transition-colors"
             }
           >
             {label}
@@ -47,7 +47,7 @@ export const Navbar = () => {
       })}
       <Link
         href="/tools"
-        className="bg-ink text-surface inline-flex min-h-10 items-center rounded-sm px-4 text-sm font-semibold"
+        className="bg-ink text-surface hover:bg-ink-hover active:bg-ink-pressed inline-flex min-h-10 items-center rounded-sm px-4 text-sm font-semibold motion-safe:transition-colors"
       >
         Try the API
       </Link>

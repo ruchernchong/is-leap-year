@@ -37,7 +37,7 @@ const CheckIcon = ({ circle = false }: { circle?: boolean }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
-    className="shrink-0"
+    className="text-success shrink-0"
   >
     {circle && <circle cx="12" cy="12" r="10" />}
     <path d={circle ? "m7.5 12.5 3 3 6-6.5" : "m5 12.5 4.5 4.5L19 7"} />
@@ -116,7 +116,7 @@ const StatusPage = async () => {
                     <span
                       // biome-ignore lint/suspicious/noArrayIndexKey: bars are identical, fixed placeholders
                       key={`${name}-${bar}`}
-                      className="bg-ink rounded-[2px] opacity-85"
+                      className="bg-success rounded-[2px]"
                     />
                   ))}
                 </div>
@@ -125,7 +125,7 @@ const StatusPage = async () => {
                   <span>Today</span>
                 </div>
               </div>
-              <span className="flex items-center gap-1.5 text-sm font-semibold">
+              <span className="text-success flex items-center gap-1.5 text-sm font-semibold">
                 <CheckIcon />
                 Operational
               </span>
