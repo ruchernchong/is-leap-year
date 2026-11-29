@@ -9,7 +9,7 @@ export const GET = async (_request: NextRequest) => {
   const year = new Date().getFullYear();
 
   const isLeapYear = isGregorianLeapYear(year);
-  const nextLeapYear = isLeapYear ? year + 4 : findNextGregorianLeapYear(year);
+  const nextLeapYear = findNextGregorianLeapYear(year);
 
   return successResponse({
     isLeapYear,

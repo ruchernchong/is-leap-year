@@ -19,7 +19,7 @@ export const GET = async (
   }
 
   const isLeapYear = isGregorianLeapYear(year);
-  const nextLeapYear = isLeapYear ? year + 4 : findNextGregorianLeapYear(year);
+  const nextLeapYear = findNextGregorianLeapYear(year);
 
   return successResponse({
     isLeapYear,

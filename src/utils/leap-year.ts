@@ -26,17 +26,11 @@ export function isChineseLeapYear(year: number): boolean {
 
 // Finds the next leap year after the given year (Gregorian calendar)
 export function findNextGregorianLeapYear(year: number): number {
-  let nextLeapYear: number;
+  let nextLeapYear = year + (4 - (year % 4));
 
-  if (!isGregorianLeapYear(year)) {
-    nextLeapYear = year + (4 - (year % 4));
-    // Adjust for century years
-    if (nextLeapYear % 100 === 0 && nextLeapYear % 400 !== 0) {
-      nextLeapYear += 4;
-    }
-  } else {
-    // If the current year is already a leap year, the next one is 4 years later
-    nextLeapYear = year + 4;
+  // Skip century years not divisible by 400 (e.g. 2096 -> 2104, not 2100)
+  if (!isGregorianLeapYear(nextLeapYear)) {
+    nextLeapYear += 4;
   }
 
   return nextLeapYear;
