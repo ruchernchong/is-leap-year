@@ -1,18 +1,15 @@
-import { realtime } from "@/lib/realtime";
 import { redis } from "@/lib/redis";
 
 const REQUESTS_KEY = "requests:total";
 
 /**
- * Increment the total request counter and emit realtime event
+ * Increment the total request counter
  * Fire-and-forget operation that doesn't block on Redis
  */
 export const incrementRequests = async (): Promise<void> => {
   // Fire-and-forget: don't await to avoid blocking responses
   try {
-    const count = await redis.incr(REQUESTS_KEY);
-
-    await realtime.emit("requests.count", count);
+    await redis.incr(REQUESTS_KEY);
   } catch (error) {
     console.error("Failed to increment request counter:", error);
   }

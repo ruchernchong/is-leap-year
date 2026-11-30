@@ -99,7 +99,6 @@
   --animate-rise: rise 220ms var(--ease-out-strong);
   --animate-strike: strike 260ms var(--ease-out-strong);
   --animate-fade: fade 200ms var(--ease-out-strong);
-  --animate-tick: tick 180ms var(--ease-out-strong);
   --animate-from-left: from-left 200ms var(--ease-out-strong);
   --animate-from-right: from-right 200ms var(--ease-out-strong);
 
@@ -123,12 +122,6 @@
   @keyframes fade {
     from {
       opacity: 0;
-    }
-  }
-  @keyframes tick {
-    from {
-      opacity: 0;
-      transform: translateY(-40%);
     }
   }
   @keyframes from-left {

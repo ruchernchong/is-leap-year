@@ -74,7 +74,7 @@ const StatusPage = async () => {
     ["Gregorian rules", "Divisible by 4, except 100, except 400"],
     ["Other calendars", "Julian, Hebrew and Chinese"],
     ["Batch endpoint", "Up to 100 years per request"],
-    ["Live request counter", "Realtime updates on the homepage"],
+    ["Request counter", "Up to date on every homepage visit"],
     [
       "February",
       nextLeap === year

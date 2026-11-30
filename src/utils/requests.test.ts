@@ -2,18 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockIncr = vi.fn();
 const mockGet = vi.fn();
-const mockEmit = vi.fn();
 
 vi.mock("@/lib/redis", () => ({
   redis: {
     incr: (...args: unknown[]) => mockIncr(...args),
     get: (...args: unknown[]) => mockGet(...args),
-  },
-}));
-
-vi.mock("@/lib/realtime", () => ({
-  realtime: {
-    emit: (...args: unknown[]) => mockEmit(...args),
   },
 }));
 
@@ -23,13 +16,11 @@ describe("Request Tracking", () => {
   beforeEach(() => {
     mockIncr.mockClear();
     mockGet.mockClear();
-    mockEmit.mockClear();
   });
 
   afterEach(() => {
     mockIncr.mockClear();
     mockGet.mockClear();
-    mockEmit.mockClear();
   });
 
   describe("incrementRequests", () => {
@@ -38,7 +29,6 @@ describe("Request Tracking", () => {
       await incrementRequests();
       await new Promise((resolve) => setTimeout(resolve, 10));
       expect(mockIncr).toHaveBeenCalledWith("requests:total");
-      expect(mockEmit).toHaveBeenCalledWith("requests.count", 42);
     });
 
     it("should not throw error if redis fails", async () => {

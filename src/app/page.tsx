@@ -38,7 +38,7 @@ const structuredData: WithContext<SoftwareApplication> = {
   softwareVersion: packageJson.version,
 };
 
-// Fresh count on every visit; RequestsCounter then receives live updates via realtime
+// Read from Redis on every visit
 const LiveRequestsCount = async () => (
   <RequestsCounter totalRequests={await getTotalRequests()} />
 );
@@ -58,7 +58,7 @@ const HomePage = async () => {
       <YearExplorer
         initialYear={currentYear}
         counter={
-          // Rendered per request: the count is read live and useRealtime calls Math.random() during render
+          // The count is read per request, so it streams in after the prerendered page
           <Suspense fallback={<span className="text-muted">…</span>}>
             <LiveRequestsCount />
           </Suspense>

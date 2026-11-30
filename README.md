@@ -22,9 +22,7 @@ A satirical high-performance leap year detection API that solves the world's mos
 - **Testing:** Vitest (63 tests, 100% coverage)
 - **Styling:** Tailwind CSS 4.1.6 + DaisyUI 5.0.35
 - **Database:** Upstash Redis (request tracking)
-- **Realtime:** Upstash Realtime 0.3.0 (live updates)
 - **Icons:** Lucide React 0.554.0
-- **Validation:** Zod 4.1.13
 - **Code Quality:** Biome 2.3.7
 - **Package Manager:** pnpm
 - **Git Hooks:** Husky 9.1.7 + lint-staged
@@ -176,7 +174,6 @@ src/
 │   ├── api/               # API routes
 │   │   ├── check/         # Leap year check endpoints
 │   │   ├── calendar/      # Multi-calendar support
-│   │   ├── realtime/      # WebSocket endpoint for live updates
 │   │   └── stats/         # Statistics endpoints
 │   ├── docs/              # API documentation page
 │   ├── tools/             # Interactive tools page
@@ -189,12 +186,11 @@ src/
 │   ├── sitemap.ts         # Dynamic sitemap
 │   └── robots.ts          # Robots.txt config
 ├── components/            # React components
-│   ├── requests-counter.tsx   # Live request counter
+│   ├── requests-counter.tsx   # Request counter
 │   ├── structured-data.tsx    # JSON-LD wrapper
 │   └── ...                    # Other UI components
 ├── lib/                   # Library code
-│   ├── redis.ts           # Upstash Redis client
-│   └── realtime.ts        # Upstash Realtime client
+│   └── redis.ts           # Upstash Redis client
 ├── utils/                 # Utility functions
 │   ├── leap-year.ts       # Core leap year logic
 │   ├── leap-year.test.ts  # Leap year tests (45 tests)

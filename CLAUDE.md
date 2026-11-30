@@ -75,10 +75,8 @@ Biome configuration (biome.json):
 - **TypeScript**: Version 5 with strict mode enabled
 - **Testing**: Vitest with 100% coverage (63 tests)
 - **Analytics**: Vercel Analytics 1.5.0 integrated
-- **Database**: Upstash Redis for usage tracking with realtime updates
-- **Realtime**: Upstash Realtime 0.3.0 for live request counter
+- **Database**: Upstash Redis for usage tracking
 - **Icons**: Inline SVG; the logo is the "Page turn" mark in `components/logo.tsx` and `app/icon.svg`
-- **Validation**: Zod 4.1.13
 - **Font**: Inter Tight (display), Inter (body) and JetBrains Mono (code) via next/font
 - **Package Manager**: Bun (migrated from pnpm)
 - **Code Quality**: Biome 2.3.7 (linting & formatting)
@@ -96,8 +94,6 @@ src/
 │   │   │   └── route.ts   # Current year check (no params)
 │   │   ├── calendar/      # Multi-calendar support
 │   │   │   └── [type]/check/[year]/  # e.g., /api/calendar/julian/check/2024
-│   │   ├── realtime/      # Upstash Realtime endpoint for live updates
-│   │   │   └── route.ts   # GET handler for realtime connections
 │   │   └── stats/         # Statistics endpoints
 │   │       ├── range/     # Leap years in a date range
 │   │       └── distribution/  # Statistical distributions
@@ -123,11 +119,10 @@ src/
 │   ├── batch-checker.tsx  # Tools: batch checker (client)
 │   ├── decade-browser.tsx # Tools: decade browser (client)
 │   ├── contact-form.tsx   # Opens a pre-filled GitHub issue (client)
-│   ├── requests-counter.tsx   # Live API request counter with realtime updates
+│   ├── requests-counter.tsx   # API request counter, read on each homepage visit
 │   └── structured-data.tsx    # Schema.org JSON-LD wrapper
 ├── lib/                   # Library code
-│   ├── redis.ts           # Upstash Redis client
-│   └── realtime.ts        # Upstash Realtime client with Zod schema
+│   └── redis.ts           # Upstash Redis client
 ├── utils/                 # Utility functions
 │   ├── leap-year.ts       # Core leap year logic
 │   ├── leap-year.test.ts  # Leap year tests (45 tests)
@@ -192,24 +187,19 @@ TypeScript configured with `@/*` alias pointing to `src/*`:
 import { BRAND_NAME } from "@/constants";  // resolves to src/constants
 ```
 
-#### Request Tracking with Upstash Redis and Realtime
-The application tracks total API requests with Upstash Redis and provides live updates via Upstash Realtime:
+#### Request Tracking with Upstash Redis
+The application tracks total API requests with Upstash Redis. There are no live updates: the homepage reads the count on each visit. (Upstash Realtime was removed because every open tab held a connection that kept using Fluid active CPU.)
 
 **Architecture:**
 - **Redis Client** (`lib/redis.ts`): Redis client using `@upstash/redis` with environment variable configuration
-- **Realtime Client** (`lib/realtime.ts`): Upstash Realtime client with Zod-validated schema for type-safe events
 - **Request Utilities** (`utils/requests.ts`):
-  - `incrementRequests()`: Fire-and-forget counter increment that emits realtime event
+  - `incrementRequests()`: Fire-and-forget counter increment
   - `getTotalRequests()`: Retrieve total request count
 - **Automatic Tracking**: All successful API responses automatically increment the counter via `successResponse()` helper in `utils/response.ts`
-- **Realtime Endpoint** (`app/api/realtime/route.ts`): WebSocket endpoint for live updates using Upstash Realtime handler
-- **Display**: `RequestsCounter` component (client component) shows formatted count on homepage hero section with live updates using `useRealtime` hook
+- **Display**: `RequestsCounter` (server component) shows the formatted count in the homepage hero; `app/page.tsx` reads it per request inside `<Suspense>`, so the rest of the page stays prerendered
 
 **Redis Key:**
 - `requests:total`: Single global counter for all API requests
-
-**Realtime Events:**
-- `requests.count`: Emitted on every successful API request with updated count (validated by Zod schema)
 
 **Environment Variables:**
 - `UPSTASH_REDIS_REST_URL`: Upstash Redis REST API URL
@@ -219,7 +209,7 @@ The application tracks total API requests with Upstash Redis and provides live u
 1. Create Upstash Redis database in Upstash Console (https://console.upstash.com)
 2. Copy environment variables from database dashboard
 3. Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to Vercel project settings
-4. Deploy - tracking and realtime updates work automatically
+4. Deploy - tracking works automatically
 
 **Setup (Local Development):**
 1. Go to Upstash Console → Your Database → Details
@@ -229,13 +219,12 @@ The application tracks total API requests with Upstash Redis and provides live u
    UPSTASH_REDIS_REST_URL=your_url_here
    UPSTASH_REDIS_REST_TOKEN=your_token_here
    ```
-4. Start dev server - Redis and realtime will connect automatically
+4. Start dev server - Redis will connect automatically
 
 **Error Handling:**
 - Redis failures don't block API responses (fire-and-forget)
 - Returns 0 if Redis unavailable
 - Logs errors to console for debugging
-- Realtime updates gracefully degrade if WebSocket connection fails
 
 ## Development Guidelines
 
@@ -358,7 +347,7 @@ pnpm test:coverage     # Run with coverage report
    - Request tracking integration
 
 3. **Request Tracking Utilities** (`requests.test.ts` - 4 tests)
-   - Counter increment with realtime event emission
+   - Counter increment
    - Request count retrieval
    - Error handling for Redis failures
    - Fire-and-forget behavior validation
