@@ -5,6 +5,8 @@ export const alt = "IsLeapYear: is this year a leap year?";
 export const size = ogSize;
 export const contentType = ogContentType;
 
+export { generateStaticParams } from "./page";
+
 const Image = async ({ params }: { params: Promise<{ year: string }> }) => {
   const year = Number((await params).year);
   return renderOgImage({
