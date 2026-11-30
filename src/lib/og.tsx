@@ -37,29 +37,29 @@ const loadGoogleFont = async (family: string, weight: number, text: string) => {
   return (await fetch(source[1])).arrayBuffer();
 };
 
+// One subset of every printable ASCII character, so each font is fetched once per build instead of once per card
+const FONT_TEXT = String.fromCharCode(
+  ...Array.from({ length: 95 }, (_, index) => 32 + index),
+);
+
 type OgCardProps =
   | { question: string; answer: string }
   | { eyebrow: string; title: string };
 
 export const renderOgImage = async (props: OgCardProps) => {
-  const text =
-    "question" in props
-      ? `${BRAND_NAME}${props.question}${props.answer}`
-      : `${BRAND_NAME}${props.eyebrow}${props.title}`;
-
   // Fall back to the default font rather than failing the image if Google Fonts is unreachable
   const fonts = await Promise.all([
-    loadGoogleFont("Inter Tight", 800, text).then((data) => ({
+    loadGoogleFont("Inter Tight", 800, FONT_TEXT).then((data) => ({
       name: "Inter Tight",
       data,
       weight: 800 as const,
     })),
-    loadGoogleFont("Inter", 500, text).then((data) => ({
+    loadGoogleFont("Inter", 500, FONT_TEXT).then((data) => ({
       name: "Inter",
       data,
       weight: 500 as const,
     })),
-    loadGoogleFont("Inter", 600, text).then((data) => ({
+    loadGoogleFont("Inter", 600, FONT_TEXT).then((data) => ({
       name: "Inter",
       data,
       weight: 600 as const,
