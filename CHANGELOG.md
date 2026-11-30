@@ -1,3 +1,9 @@
+## [1.4.2](https://github.com/ruchernchong/is-leap-year/compare/v1.4.1...v1.4.2) (2026-11-30)
+
+### Bug Fixes
+
+* skip request count read during prerender ([6045055](https://github.com/ruchernchong/is-leap-year/commit/6045055228a63e3c9a1dd24ab668891caea5f572))
+
 ## [1.4.1](https://github.com/ruchernchong/is-leap-year/compare/v1.4.0...v1.4.1) (2026-11-29)
 
 ### Bug Fixes
