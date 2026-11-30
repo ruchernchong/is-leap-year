@@ -1,148 +1,41 @@
 import { NextResponse } from "next/server";
 import { BRAND_NAME, DOMAIN_NAME } from "@/constants";
 
+const BASE = `https://${DOMAIN_NAME}`;
+
 export const GET = () => {
   const content = `# ${BRAND_NAME}
 
-> A satirical high-performance leap year detection API
+> Leap year answers and a free, keyless JSON API. A year is a leap year in the Gregorian calendar if it is divisible by 4, except century years, which must also be divisible by 400. So 2024 and 2000 are leap years; 1900 and 2100 are not.
 
-## Description
+${BRAND_NAME} is a deliberately over-engineered take on a one-line problem: the marketing (Quantum LeapCore™, military-grade encryption) is satire, but every answer and endpoint is real and correct.
 
-${BRAND_NAME} is a Next.js-based web application that provides a humorous take on over-engineered solutions for simple problems. While presented with tongue-in-cheek marketing (Quantum LeapCore™, military-grade encryption), it's a fully functional API for determining leap years across multiple calendar systems.
+## Guides
 
-## Base URL
+- [What is a leap year?](${BASE}/leap-year): The 4, 100 and 400 rules, why they exist, the Julian-to-Gregorian switch and when countries adopted it, other calendars, and an FAQ.
+- [List of leap years](${BASE}/leap-years): Every Gregorian leap year from 1584 to 2400 by century, with skipped century years marked.
+- [Leap year code in every language](${BASE}/leap-year-code): The correct check in JavaScript, TypeScript, Python, Java, C#, Go, Rust, PHP, Ruby, Swift, Kotlin, C, SQL, Excel and Bash, plus common leap year bugs.
+- [Is a given year a leap year?](${BASE}/year/2028): One page per year from 1582 to 9999 at /year/{year}, with the answer, the rule step that decides it, weekdays, and the previous and next leap year.
 
-https://${DOMAIN_NAME}
+## API
 
-## Key Features
+No authentication. Base URL ${BASE}. Every response is \`{ "status", "data", "meta": { "timestamp" } }\`; errors return \`{ "status", "error": { "code", "message" } }\`.
 
-- **Quantum-Powered**: Proprietary Quantum LeapCore™ Engine (satirical marketing)
-- **Multi-Calendar Support**: Gregorian, Julian, Hebrew, and Chinese calendars
-- **RESTful API**: Clean, documented endpoints with standardized responses
-- **Batch Processing**: Check multiple years in a single request
-- **Statistical Analysis**: Leap year distribution and range statistics
-- **No Authentication Required**: Public API endpoints
+- [API documentation](${BASE}/docs): Full reference with examples.
+- \`GET /api/check\`: The current year.
+- \`GET /api/check/{year}\`: Any Gregorian year from 1582 to 9999. Returns \`isLeapYear\`, \`daysInFebruary\`, \`nextLeapYear\` and \`yearChecked\`.
+- \`POST /api/check/batch\`: Body \`{ "years": [2024, 2025] }\`, up to 100 years.
+- \`GET /api/calendar/{type}/check/{year}\`: \`type\` is gregorian, julian, hebrew or chinese; year 1 to 9999.
+- \`GET /api/stats/range?start={year}&end={year}\`: Leap year count in a range, with the list when the range is under 100 years.
+- \`GET /api/stats/distribution?start={year}&end={year}\`: Leap years by decade; defaults to 1900–2100, capped at 1,000 years.
 
-## API Endpoints
+Example: \`curl ${BASE}/api/check/2024\` returns \`{ "status": 200, "data": { "isLeapYear": true, "daysInFebruary": 29, "nextLeapYear": 2028, "yearChecked": 2024 }, ... }\`.
 
-### Check Current Year
-GET /api/check
+## Optional
 
-Returns leap year information for the current year.
-
-### Check Specific Year
-GET /api/check/{year}
-
-Parameters:
-- year: Integer (1582-9999 for Gregorian calendar)
-
-### Batch Check Multiple Years
-POST /api/check/batch
-
-Request body:
-{
-  "years": [2024, 2025, 2026]  // max 100 years
-}
-
-### Multi-Calendar Support
-GET /api/calendar/{type}/check/{year}
-
-Parameters:
-- type: gregorian | julian | hebrew | chinese
-- year: Integer (range depends on calendar system)
-
-### Statistics - Range
-GET /api/stats/range?start={year}&end={year}
-
-Query parameters:
-- start: Start year (min: 1582)
-- end: End year (max: 9999)
-
-Returns leap year count and list within the specified range.
-
-### Statistics - Distribution
-GET /api/stats/distribution?start={year}&end={year}
-
-Query parameters:
-- start: Start year (optional, default: 1900)
-- end: End year (optional, default: 2100)
-
-Returns decade-by-decade breakdown of leap years.
-
-## Example Response Format
-
-{
-  "status": 200,
-  "data": {
-    "isLeapYear": true,
-    "daysInFebruary": 29,
-    "nextLeapYear": 2028,
-    "yearChecked": 2024
-  },
-  "meta": {
-    "timestamp": "2025-01-15T10:30:00.000Z"
-  }
-}
-
-## Core Leap Year Logic
-
-Gregorian Calendar:
-- Divisible by 4: Leap year
-- BUT if divisible by 100: Not a leap year
-- EXCEPT if divisible by 400: Leap year
-
-JavaScript implementation:
-\`\`\`javascript
-function isLeapYear(year) {
-  return ((year % 4 === 0) && (year % 100 !== 0)) || (year % 400 === 0);
-}
-\`\`\`
-
-## Rate Limits
-
-- Default: 100 requests per day
-- Burst: 5 requests per second
-
-## Technology Stack
-
-- Next.js 16.0.3 (App Router)
-- React 19.2.0
-- TypeScript 5 (strict mode)
-- Tailwind CSS 4.1.6
-- DaisyUI 5.0.35
-- Bun package manager
-- Vercel deployment (Singapore region)
-
-## Common Use Cases
-
-1. **Date Validation**: Validate February dates in form inputs
-2. **Calendar Applications**: Display correct days in February
-3. **Historical Analysis**: Study leap year patterns over time
-4. **Educational Tools**: Teach calendar systems and leap year rules
-5. **Satirical Reference**: Example of over-engineering simple problems
-
-## Error Handling
-
-- 400: Invalid parameters (e.g., year out of range)
-- 429: Rate limit exceeded
-- 500: Internal server error (quantum computer overheating 😄)
-
-## Additional Resources
-
-- Full Documentation: https://${DOMAIN_NAME}/docs
-- Interactive Tools: https://${DOMAIN_NAME}/tools
-- Contact: https://${DOMAIN_NAME}/contact
-
-## Note on Satirical Nature
-
-This project intentionally over-engineers a simple problem for humorous effect. The actual leap year calculation is trivial and can be implemented in a single line of code. The "Quantum LeapCore™" and "military-grade encryption" are satirical marketing terms.
-
----
-
-For the actual simple solution, just use:
-((year % 4 === 0) && (year % 100 !== 0)) || (year % 400 === 0)
-
-But where's the fun in that? 🚀
+- [Tools](${BASE}/tools): Batch checker and decade browser.
+- [Status](${BASE}/status): Service status.
+- [Source code](https://github.com/ruchernchong/is-leap-year): Next.js app on GitHub.
 `;
 
   return new NextResponse(content, {

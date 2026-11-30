@@ -41,6 +41,18 @@ export function findNextGregorianLeapYear(year: number): number {
   return nextLeapYear;
 }
 
+// Finds the last leap year before the given year (Gregorian calendar)
+export function findPreviousGregorianLeapYear(year: number): number {
+  let previousLeapYear = year - (year % 4 === 0 ? 4 : year % 4);
+
+  // Skip century years not divisible by 400 (e.g. 2104 -> 2096, not 2100)
+  if (!isGregorianLeapYear(previousLeapYear)) {
+    previousLeapYear -= 4;
+  }
+
+  return previousLeapYear;
+}
+
 // Gets the number of days in February for a given year and calendar type
 export function getDaysInFebruary(calendarType: string, year: number): number {
   switch (calendarType.toLowerCase()) {

@@ -7,6 +7,7 @@ import { Logo } from "@/components/logo";
 import { BRAND_NAME } from "@/constants";
 
 const links: { label: string; href: Route }[] = [
+  { label: "Leap years", href: "/leap-years" },
   { label: "Docs", href: "/docs" },
   { label: "Tools", href: "/tools" },
   { label: "Status", href: "/status" },

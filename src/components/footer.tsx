@@ -12,6 +12,9 @@ export const Footer = async () => {
           © {new Date().getFullYear()} IsLeapYear. Gregorian rules since 1582.
         </span>
         <span className="*:hover:text-ink flex flex-wrap gap-5 *:motion-safe:transition-colors">
+          <Link href="/leap-year">Leap year rules</Link>
+          <Link href="/leap-years">List of leap years</Link>
+          <Link href="/leap-year-code">Leap year code</Link>
           <Link href="/docs">Docs</Link>
           <Link href="/status">Status</Link>
           <Link href="/contact">Contact</Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { Route } from "next";
 import Link from "next/link";
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -108,6 +109,17 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
               {valid
                 ? explain(year)
                 : "Enter a four-digit year from 1582 to 9999."}
+            </p>
+            {/* Always one line tall, so an invalid year doesn't shift the page */}
+            <p className="min-h-[1lh] text-base">
+              {valid && (
+                <Link
+                  href={`/year/${year}` as Route}
+                  className="text-accent-text font-semibold underline-offset-4 hover:underline"
+                >
+                  Everything about {year} →
+                </Link>
+              )}
             </p>
           </div>
           {/* Reserves the line before hydration so the layout doesn't shift */}

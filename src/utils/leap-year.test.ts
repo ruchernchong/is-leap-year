@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   findNextGregorianLeapYear,
+  findPreviousGregorianLeapYear,
   getDaysInFebruary,
   getLeapYearFacts,
   isChineseLeapYear,
@@ -87,6 +88,23 @@ describe("isChineseLeapYear", () => {
     expect(isChineseLeapYear(2021)).toBe(false);
     expect(isChineseLeapYear(2024)).toBe(false);
     expect(isChineseLeapYear(2026)).toBe(false);
+  });
+});
+
+describe("findPreviousGregorianLeapYear", () => {
+  it("should find the previous leap year when the year is not a leap year", () => {
+    expect(findPreviousGregorianLeapYear(2026)).toBe(2024);
+    expect(findPreviousGregorianLeapYear(2025)).toBe(2024);
+  });
+
+  it("should find the previous leap year when the year is a leap year", () => {
+    expect(findPreviousGregorianLeapYear(2028)).toBe(2024);
+    expect(findPreviousGregorianLeapYear(2004)).toBe(2000);
+  });
+
+  it("should skip century years that are not divisible by 400", () => {
+    expect(findPreviousGregorianLeapYear(1904)).toBe(1896); // Skips 1900
+    expect(findPreviousGregorianLeapYear(2101)).toBe(2096); // Skips 2100
   });
 });
 

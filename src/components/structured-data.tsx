@@ -1,7 +1,7 @@
-import type { Thing, WithContext } from "schema-dts";
+import type { Graph, Thing, WithContext } from "schema-dts";
 
 interface Props<T extends Thing> {
-  data: WithContext<T>;
+  data: WithContext<T> | Graph;
 }
 
 export const StructuredData = <T extends Thing>({ data }: Props<T>) => (
