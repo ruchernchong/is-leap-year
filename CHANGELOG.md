@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/ruchernchong/is-leap-year/compare/v1.5.1...v1.6.0) (2026-11-30)
+
+### Features
+
+* strengthen internal linking between pages ([e2a08ae](https://github.com/ruchernchong/is-leap-year/commit/e2a08aea100d1aedb256b0e67cb58ca5943688ad))
+
 ## [1.5.1](https://github.com/ruchernchong/is-leap-year/compare/v1.5.0...v1.5.1) (2026-11-30)
 
 ### Bug Fixes
