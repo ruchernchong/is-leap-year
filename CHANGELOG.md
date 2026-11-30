@@ -1,3 +1,13 @@
+## [1.5.1](https://github.com/ruchernchong/is-leap-year/compare/v1.5.0...v1.5.1) (2026-11-30)
+
+### Bug Fixes
+
+* load one font subset for all social images ([c11d24b](https://github.com/ruchernchong/is-leap-year/commit/c11d24be90222aa344d11c25e0e4545b1d1388fd))
+
+### Performance Improvements
+
+* prerender and cache per-year social images ([e932797](https://github.com/ruchernchong/is-leap-year/commit/e9327974d4ec88bb15dfc039a7dc1a836b857fb8))
+
 ## [1.5.0](https://github.com/ruchernchong/is-leap-year/compare/v1.4.2...v1.5.0) (2026-11-30)
 
 ### Features
