@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/ruchernchong/is-leap-year/compare/v1.4.2...v1.5.0) (2026-11-30)
+
+### Features
+
+* add leap year guides and per-year pages ([1a1bf20](https://github.com/ruchernchong/is-leap-year/commit/1a1bf20985f328bcc6b08ce59e64bccd49694e4b))
+
 ## [1.4.2](https://github.com/ruchernchong/is-leap-year/compare/v1.4.1...v1.4.2) (2026-11-30)
 
 ### Bug Fixes
