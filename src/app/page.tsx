@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cacheLife } from "next/cache";
+import { cacheLife, io } from "next/cache";
 import { Suspense } from "react";
 import type { SoftwareApplication, WithContext } from "schema-dts";
 import { RequestsCounter } from "@/components/requests-counter";
@@ -38,10 +38,12 @@ const structuredData: WithContext<SoftwareApplication> = {
   softwareVersion: packageJson.version,
 };
 
-// Read from Redis on every visit
-const LiveRequestsCount = async () => (
-  <RequestsCounter totalRequests={await getTotalRequests()} />
-);
+// Read from Redis on every visit. io() stops prerendering before the read, so
+// getTotalRequests() never catches the fetch Next.js aborts when a prerender ends
+const LiveRequestsCount = async () => {
+  await io();
+  return <RequestsCounter totalRequests={await getTotalRequests()} />;
+};
 
 const getCurrentYear = async () => {
   "use cache";
