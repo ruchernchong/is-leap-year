@@ -1,5 +1,7 @@
 "use client";
 
+import type { Route } from "next";
+import Link from "next/link";
 import { useState } from "react";
 import { isGregorianLeapYear } from "@/utils/leap-year";
 
@@ -63,18 +65,30 @@ export const DecadeBrowser = ({ initialDecade }: { initialDecade: number }) => {
       >
         {years.map((year) => {
           const leap = year >= 1582 && isGregorianLeapYear(year);
-          return (
-            <div
-              key={year}
-              className={`flex flex-col gap-2 rounded-md border p-4 ${leap ? "border-ink bg-ink text-surface" : "border-line bg-raised"}`}
-            >
+          const tile = `flex flex-col gap-2 rounded-md border p-4 ${leap ? "border-ink bg-ink text-surface" : "border-line bg-raised"}`;
+          const content = (
+            <>
               <b className="font-display text-[26px] leading-none font-bold tracking-tight">
                 {year}
               </b>
               <span className="text-xs font-semibold tracking-wide">
                 {label(year)}
               </span>
+            </>
+          );
+          // Years before the Gregorian calendar have no page to link to
+          return year < 1582 ? (
+            <div key={year} className={tile}>
+              {content}
             </div>
+          ) : (
+            <Link
+              key={year}
+              href={`/year/${year}` as Route}
+              className={`${tile} ${leap ? "hover:bg-ink-hover" : "hover:bg-raised-hover"} motion-safe:transition-colors`}
+            >
+              {content}
+            </Link>
           );
         })}
       </div>

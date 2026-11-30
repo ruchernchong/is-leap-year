@@ -111,7 +111,7 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
                 : "Enter a four-digit year from 1582 to 9999."}
             </p>
             {/* Always one line tall, so an invalid year doesn't shift the page */}
-            <p className="min-h-[1lh] text-base">
+            <p className="flex min-h-[1lh] flex-wrap gap-x-6 text-base">
               {valid && (
                 <Link
                   href={`/year/${year}` as Route}
@@ -120,6 +120,12 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
                   Everything about {year} →
                 </Link>
               )}
+              <Link
+                href="/leap-year"
+                className="text-muted hover:text-ink font-semibold underline-offset-4 hover:underline"
+              >
+                How leap years work
+              </Link>
             </p>
           </div>
           {/* Reserves the line before hydration so the layout doesn't shift */}
@@ -186,12 +192,20 @@ export const YearExplorer = ({ initialYear, counter }: YearExplorerProps) => {
               have to. {counter} questions answered so far.
             </p>
             <CompareTable />
-            <Link
-              href="/docs"
-              className="text-accent-text font-semibold underline-offset-4 hover:underline"
-            >
-              Read the API docs →
-            </Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link
+                href="/leap-year-code"
+                className="text-accent-text font-semibold underline-offset-4 hover:underline"
+              >
+                Get the check right in your language →
+              </Link>
+              <Link
+                href="/docs"
+                className="text-accent-text font-semibold underline-offset-4 hover:underline"
+              >
+                Read the API docs →
+              </Link>
+            </div>
           </div>
           <div className="min-w-0 flex-[1_1_440px]">
             <Terminal

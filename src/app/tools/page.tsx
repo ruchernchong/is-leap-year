@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import type { WebPage, WithContext } from "schema-dts";
 import { BatchChecker } from "@/components/batch-checker";
 import { DecadeBrowser } from "@/components/decade-browser";
@@ -31,10 +32,30 @@ export const metadata: Metadata = {
 };
 
 const FACTS = [
-  "The Gregorian calendar has 97 leap years in every 400, which averages out to 365.2425 days a year.",
+  <>
+    The Gregorian calendar has{" "}
+    <Link href="/leap-years" className="font-semibold hover:underline">
+      97 leap years in every 400
+    </Link>
+    , which averages out to 365.2425 days a year.
+  </>,
   "A real solar year is about 365.2422 days, so the calendar still drifts, just slowly enough to be someone else’s problem.",
-  "People born on February 29 are called leaplings.",
-  "2000 was a leap year because it divides by 400. 2100 will not be.",
+  <>
+    People born on February 29 are called leaplings.{" "}
+    <Link href="/leap-year#faq" className="text-accent-text font-semibold">
+      More leap year answers
+    </Link>
+  </>,
+  <>
+    <Link href="/year/2000" className="font-semibold hover:underline">
+      2000
+    </Link>{" "}
+    was a leap year because it divides by 400.{" "}
+    <Link href="/year/2100" className="font-semibold hover:underline">
+      2100
+    </Link>{" "}
+    will not be.
+  </>,
 ];
 
 const SNIPPET = [
@@ -91,9 +112,10 @@ const ToolsPage = async () => {
               Things you can now say at parties
             </h2>
             <ul>
-              {FACTS.map((fact) => (
+              {FACTS.map((fact, index) => (
                 <li
-                  key={fact}
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list that never reorders
+                  key={index}
                   className="border-line border-t py-3.5 text-[17px] leading-relaxed last:border-b"
                 >
                   {fact}

@@ -114,6 +114,12 @@ const YearContent = async ({
     .filter((y) => y !== year && y >= MIN_YEAR && y <= MAX_YEAR)
     .map((y) => ({ year: y, leap: isGregorianLeapYear(y) }));
 
+  // Century and millennium jumps keep every year from 1582 to 9999 within a few clicks
+  const acrossCenturies = [-1000, -100, 100, 1000]
+    .map((offset) => year + offset)
+    .filter((y) => y >= MIN_YEAR && y <= MAX_YEAR)
+    .map((y) => ({ year: y, leap: isGregorianLeapYear(y) }));
+
   const url = `https://${DOMAIN_NAME}/year/${year}`;
   const structuredData: Graph = {
     "@context": "https://schema.org",
@@ -279,6 +285,9 @@ const YearContent = async ({
                   <span className="font-display text-4xl font-extrabold tracking-tight">
                     {value}
                   </span>
+                  <span className="text-muted text-sm">
+                    Leap year {value}: February has 29 days
+                  </span>
                 </Link>
               ))}
           </div>
@@ -311,6 +320,30 @@ const YearContent = async ({
             See every leap year →
           </Link>
         </section>
+
+        {acrossCenturies.length > 0 && (
+          <section className="border-line flex flex-col gap-4 border-t pt-10">
+            <h2 className="font-display text-2xl font-bold">
+              The same year in other centuries
+            </h2>
+            <ul>
+              {acrossCenturies.map((item) => (
+                <li
+                  key={item.year}
+                  className="border-line flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t py-3.5 text-[17px] last:border-b"
+                >
+                  <Link
+                    href={yearHref(item.year)}
+                    className="font-semibold underline-offset-4 hover:underline"
+                  >
+                    Is {item.year} a leap year?
+                  </Link>
+                  <span className="text-muted">{item.leap ? "Yes" : "No"}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="border-line flex flex-col gap-4 border-t pt-10">
           <h2 className="font-display text-2xl font-bold">Ask the API</h2>

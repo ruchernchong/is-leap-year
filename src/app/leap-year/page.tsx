@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
 import Link from "next/link";
 import type React from "react";
 import type { Article, FAQPage, Graph } from "schema-dts";
@@ -72,27 +72,31 @@ const FAQ: { question: string; answer: string }[] = [
   },
 ];
 
-const RULES: { step: string; title: string; body: string; example: string }[] =
-  [
-    {
-      step: "1",
-      title: "Divisible by 4: leap year",
-      body: "Most years that divide evenly by 4 are leap years.",
-      example: "2024, 2028, 2032",
-    },
-    {
-      step: "2",
-      title: "Divisible by 100: not a leap year",
-      body: "Century years are the exception. They are common years, even though they divide by 4.",
-      example: "1700, 1800, 1900, 2100",
-    },
-    {
-      step: "3",
-      title: "Divisible by 400: leap year after all",
-      body: "Century years that also divide by 400 are leap years again.",
-      example: "1600, 2000, 2400",
-    },
-  ];
+const RULES: {
+  step: string;
+  title: string;
+  body: string;
+  examples: number[];
+}[] = [
+  {
+    step: "1",
+    title: "Divisible by 4: leap year",
+    body: "Most years that divide evenly by 4 are leap years.",
+    examples: [2024, 2028, 2032],
+  },
+  {
+    step: "2",
+    title: "Divisible by 100: not a leap year",
+    body: "Century years are the exception. They are common years, even though they divide by 4.",
+    examples: [1700, 1800, 1900, 2100],
+  },
+  {
+    step: "3",
+    title: "Divisible by 400: leap year after all",
+    body: "Century years that also divide by 400 are leap years again.",
+    examples: [1600, 2000, 2400],
+  },
+];
 
 const ADOPTION: [region: string, year: string, detail: string][] = [
   [
@@ -193,7 +197,17 @@ const LeapYearPage = () => {
                 </span>
                 <h3 className="font-display text-xl font-bold">{rule.title}</h3>
                 <p className="text-muted leading-relaxed">{rule.body}</p>
-                <p className="font-mono text-sm">{rule.example}</p>
+                <p className="flex flex-wrap gap-x-3 font-mono text-sm">
+                  {rule.examples.map((year) => (
+                    <Link
+                      key={year}
+                      href={`/year/${year}` as Route}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {year}
+                    </Link>
+                  ))}
+                </p>
               </li>
             ))}
           </ol>
@@ -307,7 +321,12 @@ const LeapYearPage = () => {
                 key={region}
                 className="border-line flex flex-wrap gap-x-6 gap-y-1 border-t py-3.5 text-[17px] leading-relaxed last:border-b"
               >
-                <span className="w-14 font-mono">{year}</span>
+                <Link
+                  href={`/year/${year}` as Route}
+                  className="w-14 font-mono underline-offset-4 hover:underline"
+                >
+                  {year}
+                </Link>
                 <span className="min-w-0 flex-[1_1_220px] font-semibold">
                   {region}
                 </span>

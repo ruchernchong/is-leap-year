@@ -263,8 +263,12 @@ const LeapYearCodePage = () => {
         lead={
           <>
             A year is a leap year if it divides by 4 and not by 100, or if it
-            divides by 400. Use the standard library where there is one;
-            otherwise it is one line:{" "}
+            divides by 400 (
+            <Link href="/leap-year" className="text-accent-text font-semibold">
+              why
+            </Link>
+            ). Use the standard library where there is one; otherwise it is one
+            line:{" "}
             <Code>
               (year % 4 === 0 &amp;&amp; year % 100 !== 0) || year % 400 === 0
             </Code>
@@ -351,7 +355,14 @@ const LeapYearCodePage = () => {
               ))}
             </ul>
             <p className="text-muted max-w-[65ch] text-[17px] leading-relaxed">
-              Or skip all of this and{" "}
+              Need a list to test against? Every year is in the{" "}
+              <Link
+                href="/leap-years"
+                className="text-accent-text font-semibold"
+              >
+                list of leap years
+              </Link>
+              . Or skip all of this and{" "}
               <Link href="/docs" className="text-accent-text font-semibold">
                 call the API
               </Link>

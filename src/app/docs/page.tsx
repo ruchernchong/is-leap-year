@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type React from "react";
 import type { TechArticle, WithContext } from "schema-dts";
 import { DocsNav } from "@/components/docs-nav";
@@ -241,8 +242,22 @@ const DocsPage = () => {
             <p className="text-muted max-w-[65ch] text-[17px] leading-relaxed">
               Every response uses the same envelope: a <Code>status</Code>, your{" "}
               <Code>data</Code>, and a <Code>meta.timestamp</Code>. No
-              authentication is required. Gregorian endpoints accept years from
-              1582, when the calendar was introduced, to 9999.
+              authentication is required. Gregorian endpoints apply the{" "}
+              <Link
+                href="/leap-year"
+                className="text-accent-text font-semibold"
+              >
+                4, 100 and 400 rules
+              </Link>{" "}
+              and accept years from 1582, when the calendar was introduced, to
+              9999. Rather not make a network call for it?{" "}
+              <Link
+                href="/leap-year-code"
+                className="text-accent-text font-semibold"
+              >
+                Here it is in your language
+              </Link>
+              .
             </p>
           </section>
 

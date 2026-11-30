@@ -1,3 +1,5 @@
+import type { Route } from "next";
+import Link from "next/link";
 import { isGregorianLeapYear } from "@/utils/leap-year";
 
 interface CompareTableProps {
@@ -33,7 +35,18 @@ export const CompareTable = ({
               key={`${year}-${index}`}
               className={wrong ? "bg-wrong-bg font-medium" : undefined}
             >
-              <td className="border-line border-t px-5 py-3.5">{year}</td>
+              <td className="border-line border-t px-5 py-3.5">
+                {year >= 1582 && year <= 9999 ? (
+                  <Link
+                    href={`/year/${year}` as Route}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {year}
+                  </Link>
+                ) : (
+                  year
+                )}
+              </td>
               <td
                 className={`border-line border-t px-5 py-3.5 ${wrong ? "text-wrong" : ""}`}
               >
