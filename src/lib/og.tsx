@@ -1,4 +1,5 @@
-import { cacheLife } from "next/cache";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { BRAND_NAME } from "@/constants";
 
@@ -23,52 +24,24 @@ const Mark = ({ size }: { size: number }) => (
   </svg>
 );
 
-/** Fetches a subset of a Google Font as TTF, which is the format ImageResponse accepts. */
-const loadGoogleFont = async (family: string, weight: number, text: string) => {
-  "use cache";
-  cacheLife("max");
+// ASCII subsets of the site fonts, read once at module scope so rendering never needs the network
+const [interTightExtraBold, interMedium, interSemiBold] = await Promise.all([
+  readFile(join(process.cwd(), "assets/InterTight-ExtraBold.ttf")),
+  readFile(join(process.cwd(), "assets/Inter-Medium.ttf")),
+  readFile(join(process.cwd(), "assets/Inter-SemiBold.ttf")),
+]);
 
-  const url = `https://fonts.googleapis.com/css2?family=${family.replaceAll(" ", "+")}:wght@${weight}&text=${encodeURIComponent(text)}`;
-  const css = await (await fetch(url)).text();
-  const source = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/);
-  if (!source) {
-    throw new Error(`Could not load ${family} ${weight}`);
-  }
-  return (await fetch(source[1])).arrayBuffer();
-};
-
-// One subset of every printable ASCII character, so each font is fetched once per build instead of once per card
-const FONT_TEXT = String.fromCharCode(
-  ...Array.from({ length: 95 }, (_, index) => 32 + index),
-);
+const fonts = [
+  { name: "Inter Tight", data: interTightExtraBold, weight: 800 as const },
+  { name: "Inter", data: interMedium, weight: 500 as const },
+  { name: "Inter", data: interSemiBold, weight: 600 as const },
+];
 
 type OgCardProps =
   | { question: string; answer: string }
   | { eyebrow: string; title: string };
 
 export const renderOgImage = async (props: OgCardProps) => {
-  // Fall back to the default font rather than failing the image if Google Fonts is unreachable
-  const fonts = await Promise.all([
-    loadGoogleFont("Inter Tight", 800, FONT_TEXT).then((data) => ({
-      name: "Inter Tight",
-      data,
-      weight: 800 as const,
-    })),
-    loadGoogleFont("Inter", 500, FONT_TEXT).then((data) => ({
-      name: "Inter",
-      data,
-      weight: 500 as const,
-    })),
-    loadGoogleFont("Inter", 600, FONT_TEXT).then((data) => ({
-      name: "Inter",
-      data,
-      weight: 600 as const,
-    })),
-  ]).catch((error) => {
-    console.error("Failed to load OG image fonts:", error);
-    return undefined;
-  });
-
   return new ImageResponse(
     <div
       style={{
