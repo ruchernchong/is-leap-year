@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { NextRequest } from "next/server";
 import { isGregorianLeapYear } from "@/utils/leap-year";
 import { errorResponse, successResponse } from "@/utils/response";
@@ -10,37 +11,9 @@ interface DecadeData {
   leapYearsList: number[];
 }
 
-// Get the distribution of leap years by decade
-export const GET = async (request: NextRequest) => {
-  // Get query parameters
-  const url = new URL(request.url);
-  const startParam = url.searchParams.get("start");
-  const endParam = url.searchParams.get("end");
-
-  // Default values if not provided
-  const startYear = startParam ? Number.parseInt(startParam, 10) : 1900;
-  const endYear = endParam ? Number.parseInt(endParam, 10) : 2100;
-
-  // Validate parameters
-  if (Number.isNaN(startYear) || Number.isNaN(endYear)) {
-    return errorResponse(
-      "Both 'start' and 'end' parameters must be valid integers.",
-    );
-  }
-
-  if (startYear < 1582 || endYear < 1582) {
-    return errorResponse(
-      "Years must be 1582 or later (Gregorian calendar introduction).",
-    );
-  }
-
-  if (startYear > endYear) {
-    return errorResponse("Start year must be less than or equal to end year.");
-  }
-
-  if (endYear - startYear > 1000) {
-    return errorResponse("Range cannot exceed 1000 years for this endpoint.");
-  }
+const getDistribution = async (startYear: number, endYear: number) => {
+  "use cache";
+  cacheLife("max");
 
   // Calculate the first decade start year (round down to nearest decade)
   const firstDecadeStart = Math.floor(startYear / 10) * 10;
@@ -97,7 +70,7 @@ export const GET = async (request: NextRequest) => {
 
   const overallLeapYearPercentage = (totalLeapYears / totalYears) * 100;
 
-  return successResponse({
+  return {
     startYear,
     endYear,
     totalYears,
@@ -106,5 +79,40 @@ export const GET = async (request: NextRequest) => {
       overallLeapYearPercentage.toFixed(2),
     ),
     distribution: decadesData,
-  });
+  };
+};
+
+// Get the distribution of leap years by decade
+export const GET = async (request: NextRequest) => {
+  // Get query parameters
+  const url = new URL(request.url);
+  const startParam = url.searchParams.get("start");
+  const endParam = url.searchParams.get("end");
+
+  // Default values if not provided
+  const startYear = startParam ? Number.parseInt(startParam, 10) : 1900;
+  const endYear = endParam ? Number.parseInt(endParam, 10) : 2100;
+
+  // Validate parameters
+  if (Number.isNaN(startYear) || Number.isNaN(endYear)) {
+    return errorResponse(
+      "Both 'start' and 'end' parameters must be valid integers.",
+    );
+  }
+
+  if (startYear < 1582 || endYear < 1582) {
+    return errorResponse(
+      "Years must be 1582 or later (Gregorian calendar introduction).",
+    );
+  }
+
+  if (startYear > endYear) {
+    return errorResponse("Start year must be less than or equal to end year.");
+  }
+
+  if (endYear - startYear > 1000) {
+    return errorResponse("Range cannot exceed 1000 years for this endpoint.");
+  }
+
+  return successResponse(await getDistribution(startYear, endYear));
 };

@@ -2,6 +2,8 @@ import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 
+vi.mock("next/cache", () => ({ cacheLife: vi.fn() }));
+
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: vi.fn(),

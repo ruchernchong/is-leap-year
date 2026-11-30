@@ -1,6 +1,42 @@
+import { cacheLife } from "next/cache";
 import type { NextRequest } from "next/server";
 import { isGregorianLeapYear } from "@/utils/leap-year";
 import { errorResponse, successResponse } from "@/utils/response";
+
+const getRangeStats = async (start: number, end: number) => {
+  "use cache";
+  cacheLife("max");
+
+  // Calculate leap years in the range
+  const leapYears: number[] = [];
+  let leapYearCount = 0;
+
+  for (let year = start; year <= end; year++) {
+    if (isGregorianLeapYear(year)) {
+      leapYearCount++;
+      // Only include the actual leap years in the response if the range is reasonable
+      if (end - start < 100) {
+        leapYears.push(year);
+      }
+    }
+  }
+
+  // Calculate some statistics
+  const totalYears = end - start + 1;
+  const leapYearPercentage = (leapYearCount / totalYears) * 100;
+
+  return {
+    startYear: start,
+    endYear: end,
+    totalYears,
+    leapYearCount,
+    leapYearPercentage: Number.parseFloat(leapYearPercentage.toFixed(2)),
+    leapYears:
+      end - start < 100
+        ? leapYears
+        : "Range too large to list individual years",
+  };
+};
 
 // Get the total number of leap years in a date range
 export const GET = async (request: NextRequest) => {
@@ -33,33 +69,5 @@ export const GET = async (request: NextRequest) => {
     return errorResponse("Start year must be less than or equal to end year.");
   }
 
-  // Calculate leap years in the range
-  const leapYears: number[] = [];
-  let leapYearCount = 0;
-
-  for (let year = start; year <= end; year++) {
-    if (isGregorianLeapYear(year)) {
-      leapYearCount++;
-      // Only include the actual leap years in the response if the range is reasonable
-      if (end - start < 100) {
-        leapYears.push(year);
-      }
-    }
-  }
-
-  // Calculate some statistics
-  const totalYears = end - start + 1;
-  const leapYearPercentage = (leapYearCount / totalYears) * 100;
-
-  return successResponse({
-    startYear: start,
-    endYear: end,
-    totalYears,
-    leapYearCount,
-    leapYearPercentage: Number.parseFloat(leapYearPercentage.toFixed(2)),
-    leapYears:
-      end - start < 100
-        ? leapYears
-        : "Range too large to list individual years",
-  });
+  return successResponse(await getRangeStats(start, end));
 };
