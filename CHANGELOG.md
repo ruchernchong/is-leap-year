@@ -1,3 +1,17 @@
+## [1.7.0](https://github.com/ruchernchong/is-leap-year/compare/v1.6.0...v1.7.0) (2026-12-04)
+
+### Features
+
+* adopt next 16.5 request insights and go route handlers ([f96556b](https://github.com/ruchernchong/is-leap-year/commit/f96556bca4f872b9639fa0cf49739c0617977c1a))
+
+### Bug Fixes
+
+* add go.mod for vercel go route builds ([8509295](https://github.com/ruchernchong/is-leap-year/commit/8509295a244783f81a7b1a83c037ebe4bd4b54cd))
+
+### Reverts
+
+* remove go route tests until next.js supports them ([66a3335](https://github.com/ruchernchong/is-leap-year/commit/66a33353e3de53bec6fd33cb75b26217f32e0ee1))
+
 ## [1.6.0](https://github.com/ruchernchong/is-leap-year/compare/v1.5.1...v1.6.0) (2026-11-30)
 
 ### Features
