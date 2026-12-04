@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "portless run --name isleapyear next dev",
     "build": "next build",
+    "analyze": "next build --analyze",
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",

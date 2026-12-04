@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackFileSystemCacheForDev: true,
     typedEnv: true,
+    requestInsights: true,
+    goRoutes: true,
   },
 };
 
