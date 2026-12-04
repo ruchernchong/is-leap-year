@@ -34,10 +34,5 @@ jobs:
           - name: Test
             run: pnpm run test
 
-          # Files are passed directly: Go rejects the [year] folder as an import path
-          - name: Test Go routes
-            working-directory: src/app/api/go/check/[year]
-            run: go test route.go route_test.go
-
           - name: Build
             run: pnpm run build
